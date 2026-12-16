@@ -960,10 +960,10 @@ export const experience: ResumeEntry[] = [
         place: 'Firi · Oslo',
     },
     {
-        period: '2026',
-        title: 'Security Reviewer, Side Project',
-        place: 'Confidential client',
-        text: 'Independent security review of a multi-tenant audit platform, next to my full-time job at Firi.',
+        period: 'Aug - Oct 2026',
+        title: 'Independent Security Reviewer',
+        place: 'Confidential client · Fixed-term engagement',
+        text: 'Scoped security review of a multi-tenant audit platform, covering tenant isolation, access control and the integrity of the audit trail.',
     },
     {
         period: '2025 - 2026',
