@@ -23,10 +23,9 @@ const PROMPTS = [
 
 const START: Line[] = [
     { kind: 'title', text: 'KLEV ACCESS TERMINAL' },
-    { kind: 'system', text: 'Establishing secure channel ........ OK' },
     {
-        kind: 'text',
-        text: 'Visitor session opened.',
+        kind: 'system',
+        text: 'Establishing secure channel ........ Done. Visitor session opened.',
     },
     {
         kind: 'text',
@@ -34,6 +33,9 @@ const START: Line[] = [
     },
     { kind: 'system', text: `> ${PROMPTS[0]}` },
 ]
+
+// The page shows the channel list after this many opening lines.
+const INTRO_LINES = START.length - 1
 
 // The dark contact page: the contact form as a terminal session, one question at a time.
 export default function TerminalContact() {
@@ -175,7 +177,7 @@ export default function TerminalContact() {
                     onClick={() => inputRef.current?.focus()}
                 >
                     <div role="log" aria-live="polite">
-                        {lines.slice(0, 4).map((line, i) => (
+                        {lines.slice(0, INTRO_LINES).map((line, i) => (
                             <LineView key={i} line={line} />
                         ))}
                         <p className={styles.channels}>
@@ -195,8 +197,8 @@ export default function TerminalContact() {
                                 </a>
                             ))}
                         </p>
-                        {lines.slice(4).map((line, i) => (
-                            <LineView key={i + 4} line={line} />
+                        {lines.slice(INTRO_LINES).map((line, i) => (
+                            <LineView key={i + INTRO_LINES} line={line} />
                         ))}
                     </div>
                     {done ? (
