@@ -15,52 +15,47 @@ $rule: rgba(63, 240, 255, 0.3);
     color: $text;
 }
 
-// The neon city runs up behind the header and fades into the page.
+// A quiet header: the striped sun from the home page on a neon horizon.
 .hero {
-    position: relative;
-    height: 440px;
-    overflow: hidden;
+    padding: calc(var(--header-h) + 48px) 16px 0;
 
-    &::after {
-        content: '';
-        position: absolute;
-        inset: auto 0 0;
-        height: 200px;
-        background: linear-gradient(to bottom, transparent, $night);
+    .subtitle {
+        margin: 20px auto 0;
+        max-width: 560px;
+        font-size: 18px;
+        color: $muted;
     }
 }
 
-.scene {
-    position: absolute;
-    inset: -120px 0 auto;
-    height: 760px;
-}
-
-// The scene animates, as it does on the home page.
-@media (prefers-reduced-motion: no-preference) {
-    .scene svg * {
-        animation-play-state: running !important;
-    }
-}
-
-.heroText {
+.horizon {
     position: relative;
-    z-index: 1;
-    padding: calc(var(--header-h) + 40px) 16px 0;
-    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 180px;
+    max-width: 900px;
+    margin: 0 auto;
+    border-bottom: 1px solid transparent;
+    border-image: linear-gradient(to right, transparent, $cyan, transparent) 1;
 
     .title {
-        margin: 0;
+        position: relative;
+        margin: 0 0 36px;
         font-size: 64px;
         font-weight: 600;
         letter-spacing: -0.03em;
+        text-shadow: 0 0 24px rgba(255, 79, 216, 0.45);
     }
+}
 
-    .subtitle {
-        margin: 8px auto 0;
-        max-width: 560px;
-        font-size: 18px;
-    }
+.sun {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 360px;
+    height: 180px;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 12px rgba(255, 79, 216, 0.5));
 }
 
 .legend {
@@ -70,7 +65,7 @@ $rule: rgba(63, 240, 255, 0.3);
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    margin-top: -24px;
+    margin-top: 40px;
     padding: 0 16px;
 }
 
@@ -110,6 +105,19 @@ $rule: rgba(63, 240, 255, 0.3);
 .mapScroll {
     overflow-x: auto;
     padding: 8px 16px 0;
+}
+
+// A faint grid, like the floor of the neon city, that fades out at the edges.
+.map::before {
+    content: '';
+    position: absolute;
+    inset: -24px 0;
+    background-image:
+        linear-gradient(rgba(63, 240, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(63, 240, 255, 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, #000 40%, transparent 75%);
+    pointer-events: none;
 }
 
 .map {
@@ -309,12 +317,13 @@ $rule: rgba(63, 240, 255, 0.3);
 }
 
 @media (max-width: 800px) {
-    .hero {
-        height: 400px;
+    .horizon .title {
+        font-size: 48px;
     }
 
-    .heroText .title {
-        font-size: 48px;
+    .sun {
+        width: 280px;
+        height: 140px;
     }
 
     .boardBody {

@@ -1,6 +1,5 @@
 import { CSSProperties, useEffect, useRef, useState } from 'react'
 import styles from './skillMetro.module.scss'
-import BlueprintScene from '../home/BlueprintScene'
 import ProjectText from './ProjectText'
 import { Project } from '../items'
 
@@ -151,6 +150,46 @@ function linesAt(id: string) {
     return LINES.filter((line) => line.stations.includes(id))
 }
 
+// The striped sun from the home page, alone on the horizon.
+function NeonSun() {
+    return (
+        <svg className={styles.sun} viewBox="0 0 400 200" aria-hidden>
+            <defs>
+                <linearGradient id="metro-sun" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#ff4fd8" stopOpacity="0.45" />
+                    <stop offset="1" stopColor="#7a2cff" stopOpacity="0.1" />
+                </linearGradient>
+                {/* Gaps in the sun, wider toward the horizon. */}
+                <mask id="metro-sun-stripes">
+                    <rect width="400" height="200" fill="#fff" />
+                    {[
+                        [118, 3],
+                        [138, 5],
+                        [156, 7],
+                        [173, 9],
+                        [189, 11],
+                    ].map(([y, h]) => (
+                        <rect
+                            key={y}
+                            y={y}
+                            width="400"
+                            height={h}
+                            fill="#000"
+                        />
+                    ))}
+                </mask>
+            </defs>
+            <path
+                d="M40 200 A160 160 0 0 1 360 200 Z"
+                fill="url(#metro-sun)"
+                stroke="#ff4fd8"
+                strokeWidth="2"
+                mask="url(#metro-sun-stripes)"
+            />
+        </svg>
+    )
+}
+
 export default function SkillMetro({ projects }: { projects: Project[] }) {
     const [activeLine, setActiveLine] = useState<LineId | null>(null)
     const [selectedId, setSelectedId] = useState(projects[0].id)
@@ -173,18 +212,16 @@ export default function SkillMetro({ projects }: { projects: Project[] }) {
     return (
         <div className={styles.metro}>
             <div className={styles.hero}>
-                <div className={styles.scene} aria-hidden>
-                    <BlueprintScene />
-                </div>
-                <div className={styles.heroText}>
+                <div className={styles.horizon}>
+                    <NeonSun />
                     <p className={styles.title} aria-hidden>
                         commits
                     </p>
-                    <p className={styles.subtitle}>
-                        Skills are lines. Projects are stations. Pick a line to
-                        see where it went.
-                    </p>
                 </div>
+                <p className={styles.subtitle}>
+                    Skills are lines. Projects are stations. Pick a line to see
+                    where it went.
+                </p>
             </div>
 
             <div
