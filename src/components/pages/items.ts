@@ -13,6 +13,11 @@ import imfChart3 from '../../images/imf-chart3.png'
 import intentTestFlow from '../../images/do-you-feel-lucky.jpg'
 import possessionOutcomes from '../../images/possession-outcomes.svg'
 import skiJumperCover from '../../images/ski-jumper-cover.svg'
+import julequizRace from '../../images/julequiz-race.webp'
+import julequizLobby from '../../images/julequiz-lobby.webp'
+import julequizPhone from '../../images/julequiz-phone.webp'
+import julequizQuestion from '../../images/julequiz-question.webp'
+import julequizReveal from '../../images/julequiz-reveal.webp'
 
 export const skillTags: TagWithCategory[] = [
     { tag: 'Kotlin', category: TagCategory.LANGUAGE },
@@ -796,7 +801,80 @@ But cost per action is not difficulty of the job. The defender pays that second 
 - The Analyst. [Opta football stats definitions](https://theanalyst.com/articles/opta-football-stats-definitions).
 - StatMuse. [Most shots blocked, 2023/24 Premier League teams](https://www.statmuse.com/fc/ask?q=most%20shots%20blocked%2023%2F24%20premier%20league%20teams).`
 
+const julequiz = `For this year's Christmas party I made a quiz. You answer on your phone, but the score does not go on a scoreboard. It goes into your legs. After each question, every player's character runs on the big screen, and the player who ran furthest after the last question wins.
+
+You can try it at [xmas-quiz-race.onrender.com](https://xmas-quiz-race.onrender.com/). The quiz is in Norwegian, like the party.
+
+## How a game works
+
+The host opens the big screen on a TV or a projector. It shows a QR code and a 5-letter room code. The players scan the code, type a name and make a pixel-art character. A character has five parts: hat or hair, head, body, legs and shoes. You tap or swipe through each part, or you pick a ready-made outfit, such as Santa, an elf, a pirate or a viking.
+
+![The lobby on the big screen: the room name, a QR code and five characters waiting](${julequizLobby})
+
+*The lobby. Each player who joins appears at the top.*
+
+![The character creator on a phone](${julequizPhone})
+
+*The character creator on a phone.*
+
+Then the host starts the quiz. Each question has a timer. A character on the big screen lights up when its player has answered. The answers lock when the time ends or when all players have answered.
+
+![A multiple-choice question on the big screen, with a timer and the characters below](${julequizQuestion})
+
+*A question. Two of five players have answered.*
+
+After the answers lock, the big screen shows the correct answer, how many picked each option, and a short fact. Then the host presses a button, and the race starts.
+
+![The answer screen: the correct option, the vote count, a fact and the best runners of the round](${julequizReveal})
+
+*The answer, a fact, and the best runners of the round.*
+
+## Points become metres
+
+10 points give 1 metre. There are two types of questions.
+
+**Multiple choice.** A correct answer gives 500 points, plus a speed bonus of up to 500. The bonus drops in a straight line from the start of the question to the end. A wrong answer gives 0, so a wrong player stands still while the others run.
+
+**Number questions.** The player types a number, for example a year. A guess gets up to 750 points for how close it is, and the closest player gets 250 more. The quiz maker sets the distance that gives 0 points. Some answers can be wrong by a factor, not by an amount. For those, the distance counts in powers of ten. The Norwegian state budget is an example: a guess that is ten times too high is as wrong as a guess that is ten times too low.
+
+A scoreboard shows only the order. The race also shows the distances: who is far ahead, and who can still catch up.
+
+## Phones drop out
+
+At a party, phones go to sleep, people switch apps, and the Wi-Fi drops. So the server is the only source of truth. The phones only draw what the server sends.
+
+- The phone keeps a player id and a secret token. Each time it connects again, it gets the full state back.
+- An answer stays on the phone until the server confirms it. After a reconnect, the phone sends it again. The server accepts the same answer twice without harm.
+- Each player has a 4-digit code. On a new phone, you type your name and the code, and you keep your character and your metres.
+- The server saves the game to disk after each change. If the server restarts, the game continues from the same question, and the timer continues too.
+- The phone asks the browser to keep the screen on, where the browser allows it.
+
+## Make your own quiz
+
+Anyone can make a quiz room from the start page. A wizard asks for a name and a PIN for the host. Then you write the questions, or you start from my example quiz. A question can have an image, a GIF or a sound clip. The big screen plays the sound when the question starts, and you can pick only a part of the file.
+
+Each room has its own code, QR code, host panel and big screen. Rooms cannot see each other. A room that nobody uses for 30 days is deleted.
+
+## Under the hood
+
+The server is Node.js with Express and Socket.IO. It connects with WebSocket first and falls back to polling. The pages are plain HTML and JavaScript, with no framework. The characters are small grids of letters, where each letter is a colour from a palette, drawn on a canvas. Santa and his reindeer are drawn the same way. Now and then they fly past the start page.
+
+The quiz runs on Render, on one small instance with a disk for the rooms and the uploaded files.`
+
 export const blogItems: BlogItem[] = [
+    {
+        id: 'julequiz',
+        image: julequizRace,
+        title: 'Julequiz: a quiz you win by running',
+        subtitle:
+            'A Christmas quiz where you answer on your phone and your points become metres. After each question, the characters race on the big screen.',
+        body: julequiz,
+        meta: {
+            authorImage: defaultAuthor,
+            authorName: 'Henrik Klev',
+            publishDate: '2026-12-16',
+        },
+    },
     {
         id: 'ski-jumper',
         image: skiJumperCover,
