@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 
 export function useMediaQuery(query: string): boolean {
     return useSyncExternalStore(
@@ -20,23 +20,36 @@ export function usePageTitle(title?: string) {
 
 export type Theme = 'light' | 'dark'
 
+const DARK_QUERY = '(prefers-color-scheme: dark)'
+
 function currentTheme(): Theme {
     const explicit = document.documentElement.dataset.theme
     if (explicit === 'light' || explicit === 'dark') return explicit
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light'
+    return window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light'
+}
+
+// The theme changes when the system setting changes or when the toggle sets data-theme.
+function subscribeToTheme(onChange: () => void) {
+    const mql = window.matchMedia(DARK_QUERY)
+    mql.addEventListener('change', onChange)
+    const observer = new MutationObserver(onChange)
+    observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme'],
+    })
+    return () => {
+        mql.removeEventListener('change', onChange)
+        observer.disconnect()
+    }
+}
+
+// The theme that is on screen now. Every component that uses it updates on a toggle.
+export function useResolvedTheme(): Theme {
+    return useSyncExternalStore(subscribeToTheme, currentTheme, () => 'light')
 }
 
 export function useTheme(): [Theme, () => void] {
-    const [theme, setTheme] = useState<Theme>(currentTheme)
-
-    useEffect(() => {
-        const mql = window.matchMedia('(prefers-color-scheme: dark)')
-        const onChange = () => setTheme(currentTheme())
-        mql.addEventListener('change', onChange)
-        return () => mql.removeEventListener('change', onChange)
-    }, [])
+    const theme = useResolvedTheme()
 
     function toggle() {
         const next: Theme = theme === 'dark' ? 'light' : 'dark'
@@ -46,7 +59,6 @@ export function useTheme(): [Theme, () => void] {
         } catch {
             // Storage can be blocked. The theme still applies for this visit.
         }
-        setTheme(next)
     }
 
     return [theme, toggle]

@@ -1,0 +1,410 @@
+// The light portfolio: postcards on a table.
+$table: #f3ece0;
+$card: #fffdf7;
+$ink: #2f4f8f;
+$rule: #d6ccb8;
+$muted: #555555;
+$postmark: #7a3b3b;
+$hand: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
+
+.postcards {
+    min-height: 100%;
+    padding: calc(var(--header-h) + 24px) 16px 96px;
+    box-sizing: border-box;
+    background-color: $table;
+    color: var(--text);
+}
+
+.intro {
+    margin-bottom: 32px;
+
+    .title {
+        margin: 0;
+        font-size: 56px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+        margin: 8px 0 0;
+        font-size: 18px;
+        color: $muted;
+    }
+}
+
+.hand {
+    font-family: $hand;
+    font-weight: 700;
+}
+
+// The card turns in 3D. Both faces share one grid cell, so the card is as tall as its taller face.
+// The back only adds height while it is on top, so a long letter does not stretch the picture side.
+.stage {
+    width: min(720px, 100%);
+    margin: 0 auto;
+    container-type: inline-size;
+    perspective: 2000px;
+    scroll-margin: calc(var(--header-h) + 16px);
+}
+
+.card {
+    display: grid;
+    min-height: 63cqw;
+    transform-style: preserve-3d;
+    transition: transform 700ms cubic-bezier(0.3, 0.7, 0.2, 1);
+
+    &.turned {
+        transform: rotateY(180deg);
+    }
+}
+
+.face {
+    grid-area: 1 / 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    text-align: left;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 24px 50px rgba(90, 60, 20, 0.25);
+}
+
+// A zoomed part of the watercolor scene.
+.crop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(2.2);
+}
+
+.front {
+    background-color: #e3f1ff;
+
+    .frame {
+        position: absolute;
+        inset: 14px;
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        border-radius: 6px;
+    }
+}
+
+.greeting {
+    position: absolute;
+    left: 5cqw;
+    right: 5cqw;
+    bottom: 4cqw;
+    display: flex;
+    flex-direction: column;
+    color: #ffffff;
+    text-shadow:
+        0 2px 0 #c8553d,
+        0 3px 10px rgba(0, 0, 0, 0.35);
+
+    .hand {
+        font-size: clamp(22px, 4.6cqw, 42px);
+        line-height: 1;
+    }
+
+    .place {
+        font-size: clamp(28px, 7.2cqw, 64px);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+    }
+}
+
+// A stamp with a perforated edge.
+.stamp,
+.smallStamp,
+.miniStamp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    background-color: $card;
+    outline: 2px dashed #c9bfa8;
+    outline-offset: -5px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.stamp {
+    position: absolute;
+    top: 4cqw;
+    right: 4.5cqw;
+    width: max(64px, 12cqw);
+    aspect-ratio: 5 / 6;
+    padding: 10px;
+    transform: rotate(3deg);
+}
+
+.stampTile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 3px;
+    background-color: #ffffff;
+
+    img {
+        width: 80%;
+        height: 60%;
+        object-fit: contain;
+    }
+}
+
+.postmark {
+    position: absolute;
+    top: max(70px, 13cqw);
+    right: max(70px, 13cqw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: max(64px, 11cqw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid $postmark;
+    color: $postmark;
+    font-family:
+        ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-transform: uppercase;
+    transform: rotate(-14deg);
+}
+
+.back {
+    display: flex;
+    max-height: 63cqw;
+    background-color: $card;
+    transform: rotateY(180deg);
+
+    .turned & {
+        max-height: none;
+    }
+}
+
+.message {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 32px 28px 24px 36px;
+    border-right: 1px solid $rule;
+    font-size: 15px;
+
+    h2 {
+        margin: 0 0 12px;
+        font-size: 38px;
+        line-height: 1.05;
+        color: $ink;
+    }
+
+    .signature {
+        margin: 12px 0 0;
+        font-size: 28px;
+        color: $ink;
+    }
+}
+
+.address {
+    flex: 0 0 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px 32px 24px 24px;
+    box-sizing: border-box;
+
+    dl {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 0;
+        font-size: 14px;
+
+        div {
+            padding-bottom: 6px;
+            border-bottom: 1px solid $rule;
+        }
+
+        dt {
+            font-size: 12px;
+            color: $muted;
+        }
+
+        dd {
+            margin: 2px 0 0;
+            line-height: 1.5;
+        }
+    }
+
+    a {
+        font-weight: 600;
+        color: #2f6b4f;
+    }
+}
+
+.smallStamp {
+    align-self: flex-end;
+    width: 84px;
+    height: 100px;
+    padding: 8px;
+}
+
+// On narrow screens the message and the address stack.
+@container (max-width: 620px) {
+    .back {
+        flex-direction: column;
+    }
+
+    .message {
+        padding: 24px 20px 16px;
+        border-right: none;
+        border-bottom: 1px solid $rule;
+
+        h2 {
+            font-size: 32px;
+        }
+    }
+
+    .address {
+        flex-basis: auto;
+        padding: 20px;
+
+        .smallStamp {
+            display: none;
+        }
+    }
+}
+
+.turn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-top: 20px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 1px solid #2b2b2b;
+    background-color: #2b2b2b;
+    color: #ffffff;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    &:hover,
+    &:focus-visible {
+        background-color: #000000;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #2b2b2b;
+        outline-offset: 3px;
+    }
+}
+
+// The other postcards lie in a fan on the table.
+.fan {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 32px auto 0;
+    padding: 0;
+    list-style: none;
+
+    @media (min-width: 1000px) {
+        flex-wrap: nowrap;
+        gap: 0;
+
+        li {
+            margin: 0 -12px;
+        }
+    }
+}
+
+.mini {
+    position: relative;
+    display: block;
+    width: 168px;
+    height: 108px;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    border-radius: 6px;
+    background-color: #e3f1ff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transform: rotate(var(--tilt));
+    transition:
+        transform 200ms,
+        box-shadow 200ms;
+
+    &:hover,
+    &:focus-visible {
+        transform: translateY(-12px) rotate(0deg);
+    }
+
+    &:focus-visible {
+        outline: 3px solid #2b2b2b;
+        outline-offset: 3px;
+    }
+
+    &.miniSelected {
+        transform: translateY(-20px) rotate(0deg);
+        box-shadow:
+            0 0 0 3px #ffffff,
+            0 10px 24px rgba(90, 60, 20, 0.35);
+    }
+}
+
+.miniName {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-shadow:
+        0 1px 0 #c8553d,
+        0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.miniStamp {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 34px;
+    height: 40px;
+    padding: 4px;
+    outline-offset: -3px;
+    outline-width: 1px;
+}
+
+@media (max-width: 800px) {
+    .intro .title {
+        font-size: 44px;
+    }
+
+    .mini {
+        width: 140px;
+        height: 90px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .mini {
+        transition: none;
+    }
+}

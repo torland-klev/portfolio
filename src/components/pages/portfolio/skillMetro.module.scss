@@ -1,0 +1,327 @@
+// The dark portfolio uses the colors of the neon city on the home page.
+$night: #0c0724;
+$panel: #120a30;
+$panel-head: #1a0a3f;
+$cyan: #3ff0ff;
+$magenta: #ff4fd8;
+$text: #f1edff;
+$muted: #c3bbe2;
+$rule: rgba(63, 240, 255, 0.3);
+
+.metro {
+    min-height: 100%;
+    padding-bottom: 96px;
+    background-color: $night;
+    color: $text;
+}
+
+// The neon city runs up behind the header and fades into the page.
+.hero {
+    position: relative;
+    height: 440px;
+    overflow: hidden;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 200px;
+        background: linear-gradient(to bottom, transparent, $night);
+    }
+}
+
+.scene {
+    position: absolute;
+    inset: -120px 0 auto;
+    height: 760px;
+}
+
+// The scene animates, as it does on the home page.
+@media (prefers-reduced-motion: no-preference) {
+    .scene svg * {
+        animation-play-state: running !important;
+    }
+}
+
+.heroText {
+    position: relative;
+    z-index: 1;
+    padding: calc(var(--header-h) + 40px) 16px 0;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+
+    .title {
+        margin: 0;
+        font-size: 64px;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+        margin: 8px auto 0;
+        max-width: 560px;
+        font-size: 18px;
+    }
+}
+
+.legend {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: -24px;
+    padding: 0 16px;
+}
+
+.legendButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid $rule;
+    background: transparent;
+    color: $text;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+        border: 2px solid var(--line, #{$text});
+        background-color: rgba(12, 7, 36, 0.6);
+    }
+
+    &:focus-visible {
+        outline: 2px solid $cyan;
+        outline-offset: 2px;
+    }
+
+    .swatch {
+        width: 22px;
+        height: 6px;
+        border-radius: 3px;
+        background-color: var(--line);
+    }
+}
+
+// The map keeps a readable size. On narrow screens it scrolls sideways.
+.mapScroll {
+    overflow-x: auto;
+    padding: 8px 16px 0;
+}
+
+.map {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    min-width: 760px;
+    aspect-ratio: 1100 / 510;
+    margin: 0 auto;
+
+    svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+.axis {
+    stroke: $rule;
+    stroke-width: 1;
+}
+
+.line {
+    fill: none;
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 6px currentColor);
+    transition: opacity 250ms;
+
+    &.faded {
+        opacity: 0.15;
+    }
+}
+
+.year {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-family:
+        ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+    font-size: 12px;
+    color: $muted;
+}
+
+// A pill that spans every line through the station.
+.station {
+    position: absolute;
+    width: 30px;
+    padding: 0;
+    transform: translate(-50%, -15px);
+    border-radius: 15px;
+    border: 4px solid $text;
+    background-color: $night;
+    cursor: pointer;
+    transition:
+        transform 150ms,
+        opacity 250ms,
+        box-shadow 150ms;
+
+    &:hover {
+        transform: translate(-50%, -15px) scale(1.08);
+    }
+
+    &:focus-visible {
+        outline: 2px solid $cyan;
+        outline-offset: 3px;
+    }
+
+    &.selected {
+        background-color: $text;
+        box-shadow: 0 0 18px $magenta;
+    }
+
+    &.dimmed {
+        opacity: 0.3;
+    }
+}
+
+.label {
+    position: absolute;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 600;
+    pointer-events: none;
+
+    &.above {
+        transform: translate(-50%, -100%);
+    }
+
+    &.below {
+        transform: translate(-50%, 0);
+    }
+
+    &.right {
+        transform: translate(0, -50%);
+    }
+}
+
+.board {
+    max-width: 1000px;
+    margin: 16px auto 0;
+    border-radius: 18px;
+    overflow: hidden;
+    text-align: left;
+    background-color: $panel;
+    border: 1px solid rgba(63, 240, 255, 0.35);
+
+    @media (max-width: 1032px) {
+        margin: 16px 16px 0;
+    }
+}
+
+.boardHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 28px;
+    background-color: $panel-head;
+    border-bottom: 1px solid rgba(63, 240, 255, 0.35);
+    color: $cyan;
+    font-family:
+        ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.boardLines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    span {
+        padding: 3px 10px;
+        border-radius: 999px;
+        color: $night;
+        font-family: inherit;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0;
+        text-transform: none;
+    }
+}
+
+.boardBody {
+    padding: 28px;
+
+    h2 {
+        margin: 6px 0 16px;
+        font-size: 32px;
+        letter-spacing: -0.02em;
+    }
+}
+
+.meta {
+    font-family:
+        ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+    font-size: 13px;
+    color: $muted;
+}
+
+.boardFoot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+
+    a {
+        margin-left: auto;
+        font-weight: 600;
+        color: $cyan;
+    }
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(63, 240, 255, 0.4);
+        color: #c9f9ff;
+        font-family:
+            ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New',
+            monospace;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 800px) {
+    .hero {
+        height: 400px;
+    }
+
+    .heroText .title {
+        font-size: 48px;
+    }
+
+    .boardBody {
+        padding: 20px;
+
+        h2 {
+            font-size: 26px;
+        }
+    }
+}

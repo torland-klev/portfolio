@@ -17,13 +17,60 @@ test('renders the navigation', () => {
         expect(screen.getByRole('link', { name: page })).toBeInTheDocument()
 })
 
-test('renders a card for every project', async () => {
-    renderAt('/portfolio')
-    expect(
-        await screen.findByRole('heading', { name: 'Portfolio' })
-    ).toBeInTheDocument()
-    for (const project of projects)
-        expect(screen.getByText(project.project)).toBeInTheDocument()
+test.each([
+    ['light', 'postcard'],
+    ['dark', 'metro station'],
+])('in %s mode, the portfolio has a %s for every project', async (theme) => {
+    document.documentElement.dataset.theme = theme
+    try {
+        renderAt('/portfolio')
+        expect(
+            await screen.findByRole('heading', { name: 'Portfolio' })
+        ).toBeInTheDocument()
+        for (const project of projects)
+            expect(
+                screen.getByRole('button', {
+                    name: `${project.company}: ${project.project}`,
+                })
+            ).toBeInTheDocument()
+    } finally {
+        delete document.documentElement.dataset.theme
+    }
+})
+
+test('the portfolio follows the theme toggle', async () => {
+    document.documentElement.dataset.theme = 'light'
+    try {
+        renderAt('/portfolio')
+        await screen.findByRole('button', { name: /Turn the .* postcard over/ })
+        act(() => {
+            screen.getByRole('button', { name: /Switch to dark mode/ }).click()
+        })
+        expect(
+            await screen.findByRole('group', { name: 'Highlight a skill line' })
+        ).toBeInTheDocument()
+    } finally {
+        delete document.documentElement.dataset.theme
+        localStorage.clear()
+    }
+})
+
+test('opens another project on the metro map', async () => {
+    document.documentElement.dataset.theme = 'dark'
+    try {
+        renderAt('/portfolio')
+        const payex = projects.find((p) => p.id === 'payex')!
+        fireEvent.click(
+            await screen.findByRole('button', {
+                name: `${payex.company}: ${payex.project}`,
+            })
+        )
+        expect(
+            screen.getByRole('heading', { level: 2, name: payex.project })
+        ).toBeInTheDocument()
+    } finally {
+        delete document.documentElement.dataset.theme
+    }
 })
 
 test('shows every validation error when the contact form is empty', async () => {
