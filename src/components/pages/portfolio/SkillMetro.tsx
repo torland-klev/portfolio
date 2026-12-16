@@ -144,7 +144,7 @@ const STATIONS: Record<string, Station> = {
         label: 'right',
     },
     'security-review': {
-        name: 'Audit Platform Review',
+        name: 'Platform Audit',
         year: '2026',
         x: 980,
         top: 410,
