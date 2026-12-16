@@ -53,9 +53,6 @@ export default function PostcardContact() {
 
     return (
         <div className={styles.page}>
-            <p className={styles.lead} aria-hidden>
-                Pick up a pen.
-            </p>
             <form
                 className={`${styles.card} ${sent ? styles.sent : ''}`}
                 onSubmit={send}

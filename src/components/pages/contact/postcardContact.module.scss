@@ -10,18 +10,9 @@ $hand: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
 .page {
     min-height: 100%;
     box-sizing: border-box;
-    padding: calc(var(--header-h) + 16px) 16px 72px;
+    padding: calc(var(--header-h) + 48px) 16px 72px;
     background-color: $table;
     color: #3a3226;
-}
-
-.lead {
-    margin: 0 0 24px;
-    text-align: center;
-    font-family: $hand;
-    font-weight: 700;
-    font-size: 30px;
-    color: $muted;
 }
 
 .card {
