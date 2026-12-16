@@ -15,49 +15,6 @@ $rule: rgba(63, 240, 255, 0.3);
     color: $text;
 }
 
-// A quiet header: the striped sun from the home page on a neon horizon.
-.hero {
-    padding: calc(var(--header-h) + 48px) 16px 0;
-
-    .subtitle {
-        margin: 20px auto 0;
-        max-width: 560px;
-        font-size: 18px;
-        color: $muted;
-    }
-}
-
-.horizon {
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    height: 180px;
-    max-width: 900px;
-    margin: 0 auto;
-    border-bottom: 1px solid transparent;
-    border-image: linear-gradient(to right, transparent, $cyan, transparent) 1;
-
-    .title {
-        position: relative;
-        margin: 0 0 36px;
-        font-size: 64px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-        text-shadow: 0 0 24px rgba(255, 79, 216, 0.45);
-    }
-}
-
-.sun {
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 360px;
-    height: 180px;
-    transform: translateX(-50%);
-    filter: drop-shadow(0 0 12px rgba(255, 79, 216, 0.5));
-}
-
 .legend {
     position: relative;
     z-index: 1;
@@ -65,7 +22,8 @@ $rule: rgba(63, 240, 255, 0.3);
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    margin-top: 40px;
+    // The page runs up behind the header, so leave room for it here.
+    margin-top: calc(var(--header-h) + 32px);
     padding: 0 16px;
 }
 
@@ -317,15 +275,6 @@ $rule: rgba(63, 240, 255, 0.3);
 }
 
 @media (max-width: 800px) {
-    .horizon .title {
-        font-size: 48px;
-    }
-
-    .sun {
-        width: 280px;
-        height: 140px;
-    }
-
     .boardBody {
         padding: 20px;
 

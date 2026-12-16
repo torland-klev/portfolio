@@ -9,27 +9,10 @@ $hand: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
 
 .postcards {
     min-height: 100%;
-    padding: calc(var(--header-h) + 24px) 16px 96px;
+    padding: calc(var(--header-h) + 40px) 16px 96px;
     box-sizing: border-box;
     background-color: $table;
     color: var(--text);
-}
-
-.intro {
-    margin-bottom: 32px;
-
-    .title {
-        margin: 0;
-        font-size: 56px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
-    }
-
-    .subtitle {
-        margin: 8px 0 0;
-        font-size: 18px;
-        color: $muted;
-    }
 }
 
 .hand {
@@ -392,10 +375,6 @@ $hand: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive;
 }
 
 @media (max-width: 800px) {
-    .intro .title {
-        font-size: 44px;
-    }
-
     .mini {
         width: 140px;
         height: 90px;

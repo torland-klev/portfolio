@@ -104,16 +104,6 @@ export default function Postcards({ projects }: { projects: Project[] }) {
 
     return (
         <div className={styles.postcards}>
-            <div className={styles.intro}>
-                <p className={styles.title} aria-hidden>
-                    commits
-                </p>
-                <p className={styles.subtitle}>
-                    Postcards from every place I have worked. Pick one, then
-                    turn it over.
-                </p>
-            </div>
-
             <div ref={stageRef} className={styles.stage}>
                 <div
                     className={`${styles.card} ${turned ? styles.turned : ''}`}
