@@ -256,6 +256,8 @@ export type Project = {
     text: string
     tags: string[]
     link?: { label: string; url: string }
+    // Work done next to a full-time job. The layouts mark it as a side project.
+    sideProject?: boolean
 }
 
 const tripletexTags = [
@@ -331,9 +333,11 @@ export const projects: Project[] = [
         image: securityReviewLogo,
         company: 'Confidential client',
         project: 'Security Review of an Audit Platform',
-        role: 'External security reviewer',
+        role: 'Security reviewer (side project)',
         period: 'Aug 2026 - Oct 2026',
+        sideProject: true,
         text:
+            'A side project, next to my full-time job at Firi. ' +
             'An independent security review of a web-based audit platform that is rented out to Norwegian audit firms. ' +
             'The platform is multi-tenant: each audit firm is a separate customer in the same system. ' +
             'It holds financial client data, audit documentation that the law requires the firms to keep, and personal data. ' +

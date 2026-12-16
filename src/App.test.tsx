@@ -62,6 +62,24 @@ test('the portfolio follows the theme toggle', async () => {
     }
 })
 
+test('marks side projects on the metro map', async () => {
+    document.documentElement.dataset.theme = 'dark'
+    try {
+        renderAt('/portfolio')
+        const side = projects.find((p) => p.sideProject)!
+        fireEvent.click(
+            await screen.findByRole('button', {
+                name: `${side.company}: ${side.project}`,
+            })
+        )
+        expect(
+            screen.getByText(`Side project · ${side.company}`)
+        ).toBeInTheDocument()
+    } finally {
+        delete document.documentElement.dataset.theme
+    }
+})
+
 test('opens another project on the metro map', async () => {
     document.documentElement.dataset.theme = 'dark'
     try {

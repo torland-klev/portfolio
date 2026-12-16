@@ -41,14 +41,8 @@ const LINES: Line[] = [
         id: 'security',
         name: 'Security & proofs',
         color: '#ffd95a',
-        points: '110,324 340,324 486,470 834,470 980,324 1040,384',
-        stations: [
-            'uio-msc',
-            'tripletex',
-            'skytale',
-            'firi',
-            'security-review',
-        ],
+        points: '110,324 340,324 486,470 834,470 980,324',
+        stations: ['uio-msc', 'tripletex', 'skytale', 'firi'],
     },
     {
         id: 'android',
@@ -66,8 +60,18 @@ const LINES: Line[] = [
     },
 ]
 
+// A side project hangs off the station of the job it was done next to,
+// on a dashed branch of one line. It is not a stop on the line itself.
+type Spur = { from: string; to: string; line: LineId }
+
+const SPURS: Spur[] = [
+    { from: 'firi', to: 'security-review', line: 'security' },
+]
+
 type Station = {
     name: string
+    // A second, smaller line under the name.
+    note?: string
     year: string
     x: number
     // The station spans the lines from top to bottom.
@@ -143,10 +147,11 @@ const STATIONS: Record<string, Station> = {
     },
     'security-review': {
         name: 'Security review',
+        note: 'side project',
         year: '2026',
-        x: 1040,
-        top: 384,
-        bottom: 384,
+        x: 980,
+        top: 410,
+        bottom: 410,
         label: 'below',
     },
 }
@@ -161,7 +166,11 @@ const pctY = (y: number) => `${((y - TOP) / H) * 100}%`
 const pctH = (dy: number) => `${(dy / H) * 100}%`
 
 function linesAt(id: string) {
-    return LINES.filter((line) => line.stations.includes(id))
+    return LINES.filter(
+        (line) =>
+            line.stations.includes(id) ||
+            SPURS.some((spur) => spur.to === id && spur.line === line.id)
+    )
 }
 
 export default function SkillMetro({ projects }: { projects: Project[] }) {
@@ -238,6 +247,24 @@ export default function SkillMetro({ projects }: { projects: Project[] }) {
                                 style={{ color: line.color }}
                             />
                         ))}
+                        {SPURS.map((spur) => {
+                            const line = LINES.find((l) => l.id === spur.line)!
+                            const from = STATIONS[spur.from]
+                            const to = STATIONS[spur.to]
+                            return (
+                                <polyline
+                                    key={spur.to}
+                                    points={`${from.x},${from.bottom} ${to.x},${to.top}`}
+                                    stroke={line.color}
+                                    className={`${styles.line} ${styles.spur} ${
+                                        activeLine && activeLine !== line.id
+                                            ? styles.faded
+                                            : ''
+                                    }`}
+                                    style={{ color: line.color }}
+                                />
+                            )
+                        })}
                     </svg>
 
                     {YEARS.map((station) => (
@@ -298,6 +325,11 @@ export default function SkillMetro({ projects }: { projects: Project[] }) {
                                     aria-hidden
                                 >
                                     {station.name}
+                                    {station.note && (
+                                        <span className={styles.note}>
+                                            {station.note}
+                                        </span>
+                                    )}
                                 </span>
                             </div>
                         )
@@ -311,7 +343,10 @@ export default function SkillMetro({ projects }: { projects: Project[] }) {
                 aria-labelledby="metro-project"
             >
                 <div className={styles.boardHead}>
-                    <span>Now at · {selected.company}</span>
+                    <span>
+                        {selected.sideProject ? 'Side project' : 'Now at'} ·{' '}
+                        {selected.company}
+                    </span>
                     <span className={styles.boardLines}>
                         {linesAt(selected.id).map((line) => (
                             <span
