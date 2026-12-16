@@ -70,8 +70,6 @@ const SPURS: Spur[] = [
 
 type Station = {
     name: string
-    // A second, smaller line under the name.
-    note?: string
     year: string
     x: number
     // The station spans the lines from top to bottom.
@@ -147,7 +145,6 @@ const STATIONS: Record<string, Station> = {
     },
     'security-review': {
         name: 'Security review',
-        note: 'side project',
         year: '2026',
         x: 980,
         top: 410,
@@ -325,11 +322,6 @@ export default function SkillMetro({ projects }: { projects: Project[] }) {
                                     aria-hidden
                                 >
                                     {station.name}
-                                    {station.note && (
-                                        <span className={styles.note}>
-                                            {station.note}
-                                        </span>
-                                    )}
                                 </span>
                             </div>
                         )
