@@ -960,6 +960,12 @@ export const experience: ResumeEntry[] = [
         place: 'Firi · Oslo',
     },
     {
+        period: '2026',
+        title: 'Security Reviewer, Side Project',
+        place: 'Confidential client',
+        text: 'Independent security review of a multi-tenant audit platform, next to my full-time job at Firi.',
+    },
+    {
         period: '2025 - 2026',
         title: 'Lead Android Developer',
         place: 'Skytale · Oslo / Remote',
