@@ -30,6 +30,13 @@ const LOOKS: Record<string, Look> = {
     payex: { scene: convictionsScene, origin: [35, 85], tilt: 5 },
     ztl: { scene: commitsScene, origin: [85, 80], tilt: -5, short: 'ZTL' },
     tripletex: { scene: convictionsScene, origin: [60, 75], tilt: 3 },
+    'security-review': {
+        scene: convictionsScene,
+        origin: [70, 40],
+        tilt: -2,
+        place: 'a confidential client',
+        short: 'Review',
+    },
     'uio-engineer': {
         scene: commitsScene,
         origin: [40, 55],

@@ -3,6 +3,7 @@ import { TagCategory, TagWithCategory } from '../common/Tags'
 import webDevCover from '../../images/piczo.jpg'
 import defaultAuthor from '../../images/henrik-avatar.jpg'
 import firiLogo from '../../images/logos/firi.svg'
+import securityReviewLogo from '../../images/logos/security-review.svg'
 import skytaleLogo from '../../images/logos/skytale.png'
 import orbitLogo from '../../images/logos/orbit.svg'
 import payexLogo from '../../images/logos/payex.svg'
@@ -323,6 +324,34 @@ export const projects: Project[] = [
             'KYC/AML',
         ],
         link: { label: 'firi.com', url: 'https://firi.com' },
+    },
+    {
+        // The client is not named. The review was done under a confidentiality agreement.
+        id: 'security-review',
+        image: securityReviewLogo,
+        company: 'Confidential client',
+        project: 'Security Review of an Audit Platform',
+        role: 'External security reviewer',
+        period: 'Aug 2026 - Oct 2026',
+        text:
+            'An independent security review of a web-based audit platform that is rented out to Norwegian audit firms. ' +
+            'The platform is multi-tenant: each audit firm is a separate customer in the same system. ' +
+            'It holds financial client data, audit documentation that the law requires the firms to keep, and personal data. ' +
+            'The client wanted real security improvements, and documentation of an independent review that it can show to regulators and to its customers.\n\n' +
+            'The review ran in rounds, the most important areas first. In the first round I reviewed:\n\n' +
+            '• Isolation between customers, so that one audit firm can never read or change the data of another firm\n' +
+            '• The role model, and whether a user can give more rights to themselves or to others\n' +
+            '• Background jobs, file uploads and downloads, and search and export across customers\n' +
+            '• The integrity of the audit documentation: an append-only audit log, user identity taken only from the signed-in session, and sign-off rules that cannot be bypassed\n' +
+            '• Concurrent changes to the same documentation',
+        tags: [
+            'Security review',
+            'Code review',
+            'Multi-tenant SaaS',
+            'Access control',
+            'Audit trail',
+            'TypeScript',
+        ],
     },
     {
         id: 'skytale',

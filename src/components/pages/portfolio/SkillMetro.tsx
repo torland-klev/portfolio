@@ -41,8 +41,14 @@ const LINES: Line[] = [
         id: 'security',
         name: 'Security & proofs',
         color: '#ffd95a',
-        points: '110,324 340,324 486,470 834,470 980,324',
-        stations: ['uio-msc', 'tripletex', 'skytale', 'firi'],
+        points: '110,324 340,324 486,470 834,470 980,324 1040,384',
+        stations: [
+            'uio-msc',
+            'tripletex',
+            'skytale',
+            'firi',
+            'security-review',
+        ],
     },
     {
         id: 'android',
@@ -135,11 +141,19 @@ const STATIONS: Record<string, Station> = {
         bottom: 324,
         label: 'right',
     },
+    'security-review': {
+        name: 'Security review',
+        year: '2026',
+        x: 1040,
+        top: 384,
+        bottom: 384,
+        label: 'below',
+    },
 }
 
-// One year mark under each station, and one for stations that share a spot.
+// One mark for each year, under the first station of that year.
 const YEARS = Object.values(STATIONS).filter(
-    (station, i, all) => all.findIndex((s) => s.x === station.x) === i
+    (station, i, all) => all.findIndex((s) => s.year === station.year) === i
 )
 
 const pctX = (x: number) => `${(x / W) * 100}%`
