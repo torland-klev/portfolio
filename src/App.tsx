@@ -12,7 +12,7 @@ const PortfolioPage = lazy(() => import('./components/pages/PortfolioPage'))
 const ContactPage = lazy(() => import('./components/pages/ContactPage'))
 
 // Pages whose background runs up behind the header.
-export const FULL_BLEED = ['/', '/portfolio']
+export const FULL_BLEED = ['/', '/portfolio', '/contact']
 
 function ScrollToTop() {
     const { pathname } = useLocation()

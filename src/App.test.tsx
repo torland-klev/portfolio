@@ -122,6 +122,36 @@ test('shows every validation error when the contact form is empty', async () => 
     ).toBeInTheDocument()
 })
 
+test('the dark contact terminal asks one question at a time', async () => {
+    document.documentElement.dataset.theme = 'dark'
+    try {
+        renderAt('/contact')
+        const name = await screen.findByRole('textbox', {
+            name: 'IDENTIFY: what should I call you?',
+        })
+        fireEvent.change(name, { target: { value: 'Kari' } })
+        fireEvent.keyDown(name, { key: 'Enter' })
+        expect(
+            await screen.findByText('> ACCESS GRANTED. Welcome, Kari.')
+        ).toBeInTheDocument()
+
+        const email = screen.getByRole('textbox', {
+            name: 'RETURN ADDRESS: where can I reply?',
+        })
+        fireEvent.change(email, { target: { value: 'nope' } })
+        fireEvent.keyDown(email, { key: 'Enter' })
+        expect(
+            await screen.findByText(
+                '> ERROR: that does not look like an email address. Try again.'
+            )
+        ).toBeInTheDocument()
+        // The bad address must not stay in the input.
+        expect(email).toHaveValue('')
+    } finally {
+        delete document.documentElement.dataset.theme
+    }
+})
+
 test('opens a blog post on its own page', async () => {
     // Read the title from the post, so the test survives a new title.
     const post = blogItems.find((item) => item.id === 'lucky-stabs')!
