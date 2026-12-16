@@ -7,6 +7,7 @@ import PaperCityScene from './home/PaperCityScene'
 import WatercolorScene from './home/WatercolorScene'
 import { useEffect, useRef, useState } from 'react'
 import { useMediaQuery, usePageTitle } from '../../hooks'
+import { POST_COUNT, PROJECT_COUNT } from './home/counts'
 
 // Light mode style. Set to 'papercraft' to use the paper-cut scenes instead.
 const LIGHT_STYLE: 'watercolor' | 'papercraft' = 'watercolor'
@@ -89,17 +90,25 @@ export default function HomePage() {
             <div className={styles.halves}>
                 <div ref={commitsRef} className={styles.section}>
                     <HalfPage
-                        title={<Choice word="commits" caption="portfolio" />}
+                        title={
+                            <Plaque
+                                word="commits"
+                                caption={`Portfolio · ${PROJECT_COUNT} projects`}
+                            />
+                        }
                         to="/portfolio"
-                        titleFontSize={'48pt'}
                         className={styles.commits}
                     />
                 </div>
                 <div ref={convictionsRef} className={styles.section}>
                     <HalfPage
-                        title={<Choice word="convictions" caption="blog" />}
+                        title={
+                            <Plaque
+                                word="convictions"
+                                caption={`Blog · ${POST_COUNT} posts`}
+                            />
+                        }
                         to="/blog"
-                        titleFontSize={'48pt'}
                         className={styles.convictions}
                     />
                 </div>
@@ -108,17 +117,18 @@ export default function HomePage() {
     )
 }
 
-// On phones the word becomes a pill with an arrow and a caption, so it reads as a button.
-function Choice({ word, caption }: { word: string; caption: string }) {
+// A glass card with a caption, the word and an arrow.
+// Over a scene the glass turns clear, so the scene shows through.
+function Plaque({ word, caption }: { word: string; caption: string }) {
     return (
-        <span className={styles.choice}>
-            <span className={styles.choicePill}>
-                {word}
-                <span className={styles.choiceArrow} aria-hidden>
+        <span className={styles.plaque}>
+            <span className={styles.plaqueCaption}>{caption}</span>
+            <span className={styles.plaqueRow}>
+                <span className={styles.plaqueWord}>{word}</span>
+                <span className={styles.plaqueArrow} aria-hidden>
                     →
                 </span>
             </span>
-            <span className={styles.choiceCaption}>{caption}</span>
         </span>
     )
 }

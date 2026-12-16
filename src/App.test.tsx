@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
 import { blogItems, projects } from './components/pages/items'
+import { POST_COUNT, PROJECT_COUNT } from './components/pages/home/counts'
 
 function renderAt(path: string) {
     render(
@@ -10,6 +11,12 @@ function renderAt(path: string) {
         </MemoryRouter>
     )
 }
+
+test('the home page counts match the projects and the blog posts', () => {
+    // Update src/components/pages/home/counts.ts when this fails.
+    expect(PROJECT_COUNT).toBe(projects.length)
+    expect(POST_COUNT).toBe(blogItems.length)
+})
 
 test('renders the navigation', () => {
     renderAt('/')

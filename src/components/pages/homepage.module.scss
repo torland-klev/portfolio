@@ -47,10 +47,92 @@ $footer-height: max(9vh, 100px);
         }
     }
 
-    .scrollHint,
-    .choiceArrow,
-    .choiceCaption {
+    .scrollHint {
         display: none;
+    }
+}
+
+// A glass card for each half. On the plain page the glass is strong.
+// Over a scene it turns clear, and clearer still on the half you point at.
+.homepage {
+    --plaque-bg: rgba(255, 255, 255, 0.9);
+    --plaque-border: #e6e6e6;
+    --plaque-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    --plaque-bg-scene: rgba(255, 255, 255, 0.35);
+    --plaque-border-scene: rgba(255, 255, 255, 0.6);
+    --plaque-bg-active: rgba(255, 255, 255, 0.15);
+    --plaque-border-active: rgba(255, 255, 255, 0.95);
+    --plaque-shadow-active: 0 20px 50px rgba(60, 80, 50, 0.25);
+}
+
+.plaque {
+    display: block;
+    min-width: 360px;
+    box-sizing: border-box;
+    padding: 26px 34px 30px;
+    border-radius: 22px;
+    text-align: left;
+    background-color: var(--plaque-bg);
+    border: 1px solid var(--plaque-border);
+    box-shadow: var(--plaque-shadow);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition:
+        transform 400ms ease,
+        background-color 400ms ease,
+        border-color 400ms ease,
+        box-shadow 400ms ease;
+}
+
+.plaqueCaption {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.plaqueRow {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-top: 6px;
+}
+
+.plaqueWord {
+    font-size: 60px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.plaqueArrow {
+    font-size: 36px;
+    transition: transform 400ms ease;
+}
+
+// A scene shows while either half is hovered or focused.
+.homepage:has(
+        .commits:hover,
+        .commits:focus-visible,
+        .convictions:hover,
+        .convictions:focus-visible
+    )
+    .plaque {
+    background-color: var(--plaque-bg-scene);
+    border-color: var(--plaque-border-scene);
+}
+
+// .homepage gives this rule the same weight as the :has() rule above, and it comes later, so it wins.
+.homepage :is(.commits, .convictions):is(:hover, :focus-visible) .plaque {
+    background-color: var(--plaque-bg-active);
+    border-color: var(--plaque-border-active);
+    box-shadow: var(--plaque-shadow-active);
+    transform: translateY(-8px);
+
+    .plaqueArrow {
+        transform: translateX(8px);
     }
 }
 
@@ -102,6 +184,17 @@ $footer-height: max(9vh, 100px);
 
 // Dark mode swaps the watercolors for the illustrated scenes.
 @mixin dark-scenes {
+    .homepage {
+        --plaque-bg: rgba(27, 29, 33, 0.9);
+        --plaque-border: #363a41;
+        --plaque-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        --plaque-bg-scene: rgba(27, 29, 33, 0.3);
+        --plaque-border-scene: rgba(255, 255, 255, 0.14);
+        --plaque-bg-active: rgba(27, 29, 33, 0.12);
+        --plaque-border-active: rgba(255, 255, 255, 0.35);
+        --plaque-shadow-active: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
     .layer .light {
         display: none;
     }
@@ -181,58 +274,46 @@ $footer-height: max(9vh, 100px);
             -webkit-tap-highlight-color: transparent;
         }
 
-        .choice {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
+        // A scene always shows on phones, so the glass is clear.
+        .plaque {
+            min-width: 0;
+            width: min(330px, calc(100vw - 48px));
+            padding: 22px 26px 24px;
+            border-radius: 20px;
+            background-color: var(--plaque-bg-scene);
+            border-color: var(--plaque-border-scene);
         }
 
-        // A glass pill, so the word reads as something to press.
-        .choicePill {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            padding: 10px 26px 14px;
-            border-radius: 999px;
+        .plaqueCaption {
+            font-size: 12px;
+        }
+
+        .plaqueRow {
+            justify-content: space-between;
+        }
+
+        .plaqueWord {
             font-size: 44px;
-            background-color: color-mix(in srgb, var(--bg) 55%, transparent);
-            border: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
-            box-shadow: 0 8px 24px var(--shadow);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            transition:
-                transform 150ms,
-                box-shadow 150ms;
         }
 
-        .choiceArrow {
-            display: inline;
-            font-size: 32px;
-            transition: transform 200ms;
+        .plaqueArrow {
+            font-size: 30px;
         }
 
-        .choiceCaption {
-            display: block;
-            font-size: 15px;
-            font-weight: 500;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            padding: 3px 12px;
-            border-radius: 999px;
-            background-color: color-mix(in srgb, var(--bg) 60%, transparent);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
+        .commits:active .plaque,
+        .convictions:active .plaque {
+            transform: scale(0.97);
         }
+    }
 
-        .commits:active .choicePill,
-        .convictions:active .choicePill {
-            transform: scale(0.95);
-            box-shadow: 0 3px 10px var(--shadow);
-        }
+    // The section in view is the active one.
+    .showCommits .commits .plaque,
+    .showConvictions .convictions .plaque {
+        background-color: var(--plaque-bg-active);
+        border-color: var(--plaque-border-active);
+        box-shadow: var(--plaque-shadow-active);
 
-        .commits:active .choiceArrow,
-        .convictions:active .choiceArrow {
+        .plaqueArrow {
             transform: translateX(6px);
         }
     }
