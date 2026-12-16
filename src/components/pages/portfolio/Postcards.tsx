@@ -35,7 +35,7 @@ const LOOKS: Record<string, Look> = {
         origin: [70, 40],
         tilt: -2,
         place: 'a confidential client',
-        short: 'Side project',
+        short: 'Fixed-term',
     },
     'uio-engineer': {
         scene: commitsScene,

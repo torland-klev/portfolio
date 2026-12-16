@@ -78,18 +78,18 @@ test('lights up a metro line when you click it', async () => {
     }
 })
 
-test('marks side projects on the metro map', async () => {
+test('marks fixed-term engagements on the metro map', async () => {
     document.documentElement.dataset.theme = 'dark'
     try {
         renderAt('/portfolio')
-        const side = projects.find((p) => p.sideProject)!
+        const side = projects.find((p) => p.fixedTerm)!
         fireEvent.click(
             await screen.findByRole('button', {
                 name: `${side.company}: ${side.project}`,
             })
         )
         expect(
-            screen.getByText(`Side project · ${side.company}`)
+            screen.getByText(`Fixed-term engagement · ${side.company}`)
         ).toBeInTheDocument()
     } finally {
         delete document.documentElement.dataset.theme

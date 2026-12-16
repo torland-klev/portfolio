@@ -60,7 +60,7 @@ const LINES: Line[] = [
     },
 ]
 
-// A side project hangs off the station of the job it was done next to,
+// A fixed-term engagement hangs off the station of the job it ran at the same time as,
 // on a dashed branch of one line. It is not a stop on the line itself.
 type Spur = { from: string; to: string; line: LineId }
 
@@ -344,8 +344,10 @@ export default function SkillMetro({ projects }: { projects: Project[] }) {
             >
                 <div className={styles.boardHead}>
                     <span>
-                        {selected.sideProject ? 'Side project' : 'Now at'} ·{' '}
-                        {selected.company}
+                        {selected.fixedTerm
+                            ? 'Fixed-term engagement'
+                            : 'Now at'}{' '}
+                        · {selected.company}
                     </span>
                     <span className={styles.boardLines}>
                         {linesAt(selected.id).map((line) => (
