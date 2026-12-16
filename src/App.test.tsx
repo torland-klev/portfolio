@@ -186,7 +186,16 @@ test('labels app posts in the blog list', async () => {
     expect(
         await screen.findByRole('link', { name: 'Cells' })
     ).toBeInTheDocument()
-    expect(screen.getAllByText('Interactive')).toHaveLength(2)
+    expect(screen.getAllByText('Interactive')).toHaveLength(
+        blogItems.filter((post) => post.app).length
+    )
+})
+
+test('opens the Julequiz portal', async () => {
+    renderAt('/blog/julequiz')
+    expect(
+        await screen.findByRole('link', { name: 'Open Julequiz in a new tab' })
+    ).toHaveAttribute('href', 'https://xmas-quiz-race.onrender.com/')
 })
 
 test('opens the ski jumper app', async () => {

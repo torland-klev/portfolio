@@ -1,0 +1,100 @@
+// The quiz's night sky and its gold title, for the glow around the window.
+$night: #0d1530;
+$gold: #ffd23f;
+
+// The window is wider than the text column, up to 1100px, and stays centred.
+.portal {
+    --portal-w: min(1100px, calc(100vw - 32px));
+    width: var(--portal-w);
+    margin: 32px calc((100% - var(--portal-w)) / 2);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: $night;
+    box-shadow:
+        0 0 0 1px rgba($gold, 0.08),
+        0 0 40px rgba($gold, 0.18),
+        0 20px 60px var(--shadow);
+    animation: glow 4s ease-in-out infinite alternate;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+@keyframes glow {
+    to {
+        box-shadow:
+            0 0 0 1px rgba($gold, 0.16),
+            0 0 60px rgba($gold, 0.3),
+            0 20px 60px var(--shadow);
+    }
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+// Three dots, like a window.
+.lights {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow:
+        16px 0 0 #febc2e,
+        32px 0 0 #28c840;
+    margin-right: 32px;
+}
+
+.address {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--bg-alt);
+    color: var(--text-muted);
+    font-size: 13px;
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    &:hover {
+        color: var(--text);
+    }
+}
+
+.open {
+    flex: none;
+    color: var(--text-muted);
+    font-size: 18px;
+    line-height: 1;
+    text-decoration: none;
+
+    &:hover {
+        color: var(--text);
+    }
+}
+
+// The width is fixed, so the height that the script sets cannot change it.
+// The aspect ratio only holds the space until the script has measured.
+.view {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+}
+
+.frame {
+    display: block;
+    border: 0;
+    transform-origin: 0 0;
+}
