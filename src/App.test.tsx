@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
-import { projects } from './components/pages/items'
+import { blogItems, projects } from './components/pages/items'
 
 function renderAt(path: string) {
     render(
@@ -82,16 +82,13 @@ test('shows every validation error when the contact form is empty', async () => 
 })
 
 test('opens a blog post on its own page', async () => {
-    renderAt('/blog/lucky-stabs')
+    // Read the title from the post, so the test survives a new title.
+    const post = blogItems.find((item) => item.id === 'lucky-stabs')!
+    renderAt(`/blog/${post.id}`)
     expect(
-        await screen.findByRole('heading', {
-            level: 1,
-            name: 'Lucky stabs and the average person',
-        })
+        await screen.findByRole('heading', { level: 1, name: post.title })
     ).toBeInTheDocument()
-    expect(document.title).toBe(
-        'Lucky stabs and the average person · Henrik Klev'
-    )
+    expect(document.title).toBe(`${post.title} · Henrik Klev`)
 })
 
 test('renders a chart that a post embeds in its body', async () => {
