@@ -1,4 +1,4 @@
-import { CSSProperties, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import styles from './skillMetro.module.scss'
 import ProjectText from './ProjectText'
 import { Project } from '../items'
@@ -144,7 +144,7 @@ const STATIONS: Record<string, Station> = {
         label: 'right',
     },
     'security-review': {
-        name: 'ERP Security Review',
+        name: 'Audit Platform Review',
         year: '2026',
         x: 980,
         top: 410,
@@ -186,50 +186,29 @@ export default function SkillMetro({ projects }: { projects: Project[] }) {
         // Only on the first render. Later, the reader decides where the map is.
     }, [])
 
+    // A click on the lit line turns it off again.
+    const toggleLine = (id: LineId) =>
+        setActiveLine((current) => (current === id ? null : id))
+
     const onActive = (id: string) =>
         !activeLine || linesAt(id).some((line) => line.id === activeLine)
 
     return (
         <div className={styles.metro}>
-            <div
-                className={styles.legend}
-                role="group"
-                aria-label="Highlight a skill line"
-            >
-                <button
-                    className={styles.legendButton}
-                    aria-pressed={activeLine === null}
-                    onClick={() => setActiveLine(null)}
-                >
-                    All lines
-                </button>
-                {LINES.map((line) => (
-                    <button
-                        key={line.id}
-                        className={styles.legendButton}
-                        style={{ '--line': line.color } as CSSProperties}
-                        aria-pressed={activeLine === line.id}
-                        onClick={() =>
-                            setActiveLine(
-                                activeLine === line.id ? null : line.id
-                            )
-                        }
-                    >
-                        <span className={styles.swatch} aria-hidden />
-                        {line.name}
-                    </button>
-                ))}
-            </div>
-
             <div ref={scrollRef} className={styles.mapScroll}>
                 <div className={styles.map}>
-                    <svg viewBox={`0 ${TOP} ${W} ${H}`} aria-hidden>
+                    {/* A click on the map, away from the lines, turns the highlight off. */}
+                    <svg
+                        viewBox={`0 ${TOP} ${W} ${H}`}
+                        onClick={() => setActiveLine(null)}
+                    >
                         <line
                             x1="60"
                             y1={AXIS_Y - 22}
                             x2={W - 60}
                             y2={AXIS_Y - 22}
                             className={styles.axis}
+                            aria-hidden
                         />
                         {LINES.map((line) => (
                             <polyline
@@ -242,6 +221,7 @@ export default function SkillMetro({ projects }: { projects: Project[] }) {
                                         : ''
                                 }`}
                                 style={{ color: line.color }}
+                                aria-hidden
                             />
                         ))}
                         {SPURS.map((spur) => {
@@ -259,9 +239,37 @@ export default function SkillMetro({ projects }: { projects: Project[] }) {
                                             : ''
                                     }`}
                                     style={{ color: line.color }}
+                                    aria-hidden
                                 />
                             )
                         })}
+                        {/* Wide, invisible copies of the lines on top, so a line is easy to hit. */}
+                        {LINES.map((line) => (
+                            <polyline
+                                key={line.id}
+                                points={line.points}
+                                className={styles.hit}
+                                role="button"
+                                tabIndex={0}
+                                aria-label={`${line.name} line`}
+                                aria-pressed={activeLine === line.id}
+                                onClick={(event) => {
+                                    event.stopPropagation()
+                                    toggleLine(line.id)
+                                }}
+                                onKeyDown={(event) => {
+                                    if (
+                                        event.key === 'Enter' ||
+                                        event.key === ' '
+                                    ) {
+                                        event.preventDefault()
+                                        toggleLine(line.id)
+                                    }
+                                }}
+                            >
+                                <title>{line.name}</title>
+                            </polyline>
+                        ))}
                     </svg>
 
                     {YEARS.map((station) => (

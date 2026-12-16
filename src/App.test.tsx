@@ -54,11 +54,27 @@ test('the portfolio follows the theme toggle', async () => {
             screen.getByRole('button', { name: /Switch to dark mode/ }).click()
         })
         expect(
-            await screen.findByRole('group', { name: 'Highlight a skill line' })
+            await screen.findByRole('button', { name: 'Backend line' })
         ).toBeInTheDocument()
     } finally {
         delete document.documentElement.dataset.theme
         localStorage.clear()
+    }
+})
+
+test('lights up a metro line when you click it', async () => {
+    document.documentElement.dataset.theme = 'dark'
+    try {
+        renderAt('/portfolio')
+        const line = await screen.findByRole('button', {
+            name: 'Payments line',
+        })
+        fireEvent.click(line)
+        expect(line).toHaveAttribute('aria-pressed', 'true')
+        fireEvent.click(line)
+        expect(line).toHaveAttribute('aria-pressed', 'false')
+    } finally {
+        delete document.documentElement.dataset.theme
     }
 })
 
