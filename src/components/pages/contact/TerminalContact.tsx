@@ -26,7 +26,7 @@ const START: Line[] = [
     { kind: 'system', text: 'Establishing secure channel ........ OK' },
     {
         kind: 'text',
-        text: 'Visitor session opened. Henrik is a backend developer in Oslo.',
+        text: 'Visitor session opened.',
     },
     {
         kind: 'text',
