@@ -342,7 +342,7 @@ export const projects: Project[] = [
             'The platform is multi-tenant: each audit firm is a separate customer in the same system. ' +
             'It holds financial client data, audit documentation that the law requires the firms to keep, and personal data. ' +
             'The client wanted real security improvements, and documentation of an independent review that it can show to regulators and to its customers.\n\n' +
-            'The review ran in rounds, the most important areas first. In the first round I reviewed:\n\n' +
+            'The review included:\n\n' +
             '• Isolation between customers, so that one audit firm can never read or change the data of another firm\n' +
             '• The role model, and whether a user can give more rights to themselves or to others\n' +
             '• Background jobs, file uploads and downloads, and search and export across customers\n' +
