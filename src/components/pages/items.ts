@@ -1029,4 +1029,4 @@ export const education: ResumeEntry[] = [
 
 export const spokenLanguages = ['Norwegian', 'English']
 
-export const favoriteLanguages = ['Kotlin', 'Node.js', 'Java', 'Go']
+export const favoriteLanguages = ['Kotlin', 'TypeScript', 'Java', 'Go']
