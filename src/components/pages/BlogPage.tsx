@@ -1,45 +1,19 @@
-import { Link } from 'react-router-dom'
 import styles from './blog.module.scss'
-import { BlogItem, BlogItemMetaData, blogItems } from './items'
-import { formatDate, readTime } from './blogFormat'
-import { usePageTitle } from '../../hooks'
+import { BlogItemMetaData, blogItems } from './items'
+import { formatDate } from './blogFormat'
+import { usePageTitle, useResolvedTheme } from '../../hooks'
+import Newspaper from './blog/Newspaper'
+import TekstTv from './blog/TekstTv'
 
+// Each theme has its own layout: a newspaper in light mode, and a Tekst-TV page in dark mode.
 export default function BlogPage() {
     usePageTitle('Blog')
+    const theme = useResolvedTheme()
 
-    return (
-        <div className={styles.blog}>
-            <div className={styles.blogWrapper}>
-                {blogItems.map((item) => (
-                    <BlogCard blogItem={item} key={item.id} />
-                ))}
-            </div>
-        </div>
-    )
-}
-
-function BlogCard({ blogItem }: { blogItem: BlogItem }) {
-    const to = `/blog/${blogItem.id}`
-
-    return (
-        <article className={styles.blogCard}>
-            <Link to={to} tabIndex={-1} aria-hidden>
-                <img src={blogItem.image} alt="" className={styles.blogImage} />
-            </Link>
-            <h2 className={styles.blogTitle}>
-                <Link to={to}>{blogItem.title}</Link>
-            </h2>
-            <div className={styles.blogSubtitle}>{blogItem.subtitle}</div>
-            <BlogMetaData data={blogItem.meta} />
-            <div className={styles.blogReadMore}>
-                <Link to={to} className={styles.blogReadMoreButton}>
-                    {blogItem.app ? 'Open' : 'Read more'}
-                </Link>
-                <div className={styles.blogReadMoreTime}>
-                    {blogItem.app ? 'Interactive' : readTime(blogItem.body)}
-                </div>
-            </div>
-        </article>
+    return theme === 'dark' ? (
+        <TekstTv posts={blogItems} />
+    ) : (
+        <Newspaper posts={blogItems} />
     )
 }
 

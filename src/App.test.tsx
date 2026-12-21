@@ -183,10 +183,16 @@ test('toggles and remembers the theme', () => {
         name: /Switch to (dark|light) mode/,
     })
     const before = document.documentElement.dataset.theme ?? 'light'
-    toggle.click()
-    const after = document.documentElement.dataset.theme
-    expect(after).not.toBe(before)
-    expect(localStorage.getItem('theme')).toBe(after)
+    try {
+        toggle.click()
+        const after = document.documentElement.dataset.theme
+        expect(after).not.toBe(before)
+        expect(localStorage.getItem('theme')).toBe(after)
+    } finally {
+        // Later tests expect the default (light) theme.
+        delete document.documentElement.dataset.theme
+        localStorage.removeItem('theme')
+    }
 })
 
 test('opens an app post and shows the shared grid', async () => {
@@ -248,11 +254,64 @@ test('opens an app post and shows the shared grid', async () => {
 test('labels app posts in the blog list', async () => {
     renderAt('/blog')
     expect(
-        await screen.findByRole('link', { name: 'Cells' })
+        await screen.findByRole('link', { name: /^Cells/ })
     ).toBeInTheDocument()
     expect(screen.getAllByText('Interactive')).toHaveLength(
         blogItems.filter((post) => post.app).length
     )
+})
+
+test('in light mode, the blog is a newspaper led by the newest essay', async () => {
+    renderAt('/blog')
+    expect(
+        await screen.findByRole('heading', {
+            level: 1,
+            name: 'The Convictions',
+        })
+    ).toBeInTheDocument()
+    const newest = blogItems.find((post) => !post.app)!
+    expect(
+        screen.getByRole('heading', { level: 2, name: newest.title.trim() })
+    ).toBeInTheDocument()
+})
+
+test('in dark mode, the blog is a Tekst-TV page that opens posts by number', async () => {
+    document.documentElement.dataset.theme = 'dark'
+    try {
+        renderAt('/blog')
+        expect(
+            await screen.findByRole('heading', {
+                level: 1,
+                name: 'CONVICTIONS',
+            })
+        ).toBeInTheDocument()
+        const linkTo = (title: string) =>
+            screen.queryByRole('link', {
+                name: (name) => name.startsWith(title.trim()),
+            })
+        for (const post of blogItems)
+            expect(linkTo(post.title)).toBeInTheDocument()
+
+        // The green button shows the games alone.
+        fireEvent.click(screen.getByRole('button', { name: 'Spill' }))
+        const games = blogItems.filter((post) => post.app)
+        const essays = blogItems.filter((post) => !post.app)
+        expect(linkTo(games[0].title)).toBeInTheDocument()
+        expect(linkTo(essays[0].title)).not.toBeInTheDocument()
+
+        // Page 110 is the newest essay.
+        fireEvent.change(screen.getByLabelText(/Skriv sidenummer/), {
+            target: { value: '110' },
+        })
+        expect(
+            await screen.findByRole('heading', {
+                level: 1,
+                name: essays[0].title.trim(),
+            })
+        ).toBeInTheDocument()
+    } finally {
+        delete document.documentElement.dataset.theme
+    }
 })
 
 test('opens the Julequiz portal', async () => {

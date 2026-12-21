@@ -16,9 +16,10 @@ export default function Header() {
         return () => window.removeEventListener('scroll', onScroll)
     }, [])
 
-    // Transparent over the home scenes, and over the portfolio background until it scrolls.
+    // Transparent over the home scenes, and over the portfolio and blog backgrounds until they scroll.
     const overScene =
-        pathname === '/' || (pathname === '/portfolio' && !scrolled)
+        pathname === '/' ||
+        ((pathname === '/portfolio' || pathname === '/blog') && !scrolled)
 
     // Fully transparent over the home scenes. Elsewhere a faint glass, so content that scrolls under stays out of the way.
     return (

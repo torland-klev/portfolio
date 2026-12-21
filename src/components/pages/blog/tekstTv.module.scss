@@ -1,0 +1,278 @@
+// The dark blog: a Tekst-TV page in the colors of the terminal and the metro map.
+$footer-height: max(9vh, 100px);
+$room: #07041a;
+$screen: #0c0724;
+$edge: #2a1c5c;
+$dots: #4a3d86;
+$text: #f1edff;
+$muted: #c3bbe2;
+$cyan: #3ff0ff;
+$magenta: #ff4fd8;
+$gold: #ffd95a;
+$lime: #b6ff5a;
+$red: #ff5a6e;
+$tele: 'VT323', ui-monospace, 'SF Mono', Menlo, monospace;
+
+.room {
+    min-height: calc(100vh - #{$footer-height});
+    padding: calc(var(--header-h) + 28px) 16px 80px;
+    box-sizing: border-box;
+    background-color: $room;
+    animation: fadeIn 600ms;
+}
+
+.screen {
+    width: min(960px, 100%);
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 26px 34px;
+    border: 2px solid $edge;
+    border-radius: 22px;
+    background-color: $screen;
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.03) 0 2px,
+        transparent 2px 4px
+    );
+    box-shadow:
+        0 0 60px rgba(255, 79, 216, 0.18),
+        inset 0 0 80px rgba(63, 240, 255, 0.06);
+    color: $text;
+    font-family: $tele;
+    font-size: 28px;
+    line-height: 1.12;
+    text-align: left;
+}
+
+.gold {
+    color: $gold;
+}
+.lime {
+    color: $lime;
+}
+.cyan {
+    color: $cyan;
+}
+.muted {
+    color: #8f86b8;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.bannerText {
+    padding: 4px 14px;
+    background-color: $magenta;
+    color: $screen;
+
+    h1 {
+        margin: 0;
+        font-weight: 400;
+        font-size: clamp(40px, 8vw, 64px);
+        line-height: 0.95;
+        letter-spacing: 0.04em;
+    }
+}
+
+.mosaic {
+    display: grid;
+    grid-template-columns: repeat(12, 18px);
+    grid-auto-rows: 14px;
+}
+
+.m_g {
+    background-color: $gold;
+}
+.m_o {
+    background-color: #ff9b52;
+}
+.m_m {
+    background-color: $magenta;
+}
+.m_c {
+    background-color: $cyan;
+}
+
+.bar {
+    display: flex;
+    justify-content: space-between;
+    margin: 18px 0 2px;
+    padding: 0 14px;
+    font-weight: 400;
+    font-size: inherit;
+    color: $screen;
+}
+
+.cyanBar {
+    background-color: $cyan;
+}
+.yellowBar {
+    background-color: $gold;
+}
+
+.rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 1px 14px;
+    color: $text;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+        background-color: $edge;
+        outline: none;
+
+        .title {
+            color: $cyan;
+        }
+    }
+}
+
+.title {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.leader {
+    flex: 1;
+    min-width: 16px;
+    border-bottom: 3px dotted $dots;
+    transform: translateY(-6px);
+}
+
+.meta {
+    color: $muted;
+    white-space: nowrap;
+}
+
+.number {
+    width: 44px;
+    text-align: right;
+    color: $gold;
+}
+
+.prompt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 12px;
+    margin-top: 18px;
+    padding: 0 14px;
+    color: $muted;
+}
+
+.pageInput {
+    width: 3.2ch;
+    padding: 0 6px;
+    border: none;
+    background-color: $edge;
+    color: $text;
+    font: inherit;
+
+    &::placeholder {
+        color: #8f86b8;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $cyan;
+    }
+}
+
+.fastext {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+
+    button,
+    a {
+        padding: 2px 10px;
+        border: none;
+        color: $screen;
+        font: inherit;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid $text;
+            outline-offset: 2px;
+        }
+    }
+
+    [aria-pressed='true'] {
+        box-shadow: inset 0 -4px 0 rgba(12, 7, 36, 0.55);
+    }
+}
+
+.red {
+    background-color: $red;
+}
+.green {
+    background-color: $lime;
+}
+.yellow {
+    background-color: $gold;
+}
+.cyanButton {
+    background-color: $cyan;
+}
+
+@media (max-width: 700px) {
+    .screen {
+        padding: 18px 14px;
+        border-radius: 14px;
+        font-size: 21px;
+    }
+
+    .hideNarrow {
+        display: none;
+    }
+
+    .banner {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .mosaic {
+        display: none;
+    }
+
+    .row,
+    .bar,
+    .prompt {
+        padding: 1px 6px;
+    }
+
+    .fastext {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}

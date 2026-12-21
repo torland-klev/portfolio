@@ -15,6 +15,9 @@
     "dependencies": {
         "@emailjs/browser": "^4.4.1",
         "@fontsource/caveat": "^5.3.1",
+        "@fontsource/playfair-display": "^5.3.1",
+        "@fontsource/unifrakturmaguntia": "^5.3.1",
+        "@fontsource/vt323": "^5.3.1",
         "react": "^19.3.0",
         "react-dom": "^19.3.0",
         "react-markdown": "^10.1.0",

@@ -16,18 +16,6 @@ $elementBorderRadius: 4px;
         margin: 50px 0 80px;
     }
 
-    &Card {
-        display: flex;
-        flex-direction: column;
-        margin-bottom: 50px;
-        padding-bottom: 32px;
-        border-bottom: 1px solid var(--border);
-
-        &:last-child {
-            border-bottom: none;
-        }
-    }
-
     &Post .body {
         width: 100%;
         font-size: large;
@@ -93,35 +81,8 @@ $elementBorderRadius: 4px;
         margin: 40px 0 0;
     }
 
-    &ReadMore {
-        display: inline-flex;
-        align-items: center;
-        gap: 15px;
-
-        &Button {
-            display: inline-block;
-            text-align: center;
-            text-decoration: none;
-            color: var(--text);
-            border: 1px solid var(--border-strong);
-            width: 120px;
-            padding: 8px 16px;
-            border-radius: 4px;
-            font-weight: 500;
-            transition:
-                background-color 200ms,
-                color 200ms;
-
-            &:hover,
-            &:focus-visible {
-                background-color: var(--accent);
-                color: var(--on-accent);
-            }
-        }
-
-        &Time {
-            color: var(--text-muted);
-        }
+    &ReadMoreTime {
+        color: var(--text-muted);
     }
 
     &Meta {

@@ -1,0 +1,323 @@
+// The light blog: a broadsheet on the same table as the postcards.
+$footer-height: max(9vh, 100px);
+$table: #f3ece0;
+$paper: #fbf7ee;
+$ink: #1f1d1a;
+$muted: #6f6250;
+$rule: #cbbfa8;
+$red: #9a3b2e;
+$masthead: 'UnifrakturMaguntia', 'Old English Text MT', serif;
+$display: 'Playfair Display', Georgia, serif;
+$body: Georgia, 'Times New Roman', serif;
+
+.table {
+    min-height: calc(100vh - #{$footer-height});
+    padding: calc(var(--header-h) + 24px) 16px 80px;
+    box-sizing: border-box;
+    background-color: $table;
+    animation: fadeIn 600ms;
+}
+
+.sheet {
+    width: min(1080px, 100%);
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 22px 40px 32px;
+    background-color: $paper;
+    box-shadow: 0 10px 30px rgba(60, 40, 10, 0.16);
+    color: $ink;
+    font-family: $body;
+    text-align: left;
+
+    a {
+        color: inherit;
+    }
+}
+
+.dateline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid $ink;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $muted;
+}
+
+.masthead {
+    margin: 8px 0 0;
+    font-family: $masthead;
+    font-weight: 400;
+    font-size: clamp(44px, 8vw, 80px);
+    line-height: 1.05;
+    text-align: center;
+}
+
+.tagline {
+    margin: 4px 0 8px;
+    font-style: italic;
+    font-size: 15px;
+    text-align: center;
+    color: $muted;
+}
+
+.doubleRule {
+    height: 3px;
+    border-top: 3px double $ink;
+    border-bottom: 1px solid $ink;
+}
+
+.front {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 20px;
+}
+
+.kicker {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $red;
+}
+
+.lead {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-right: 28px;
+    border-right: 1px solid $rule;
+}
+
+.leadTitle,
+.columnTitle,
+.gamesTitle,
+.gameTitle {
+    font-family: $display;
+
+    a {
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+        }
+    }
+}
+
+.leadTitle {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(30px, 4vw, 42px);
+    line-height: 1.05;
+}
+
+.leadBody {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.photo {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: left top;
+    border: 1px solid $rule;
+    filter: grayscale(0.85) sepia(0.2) contrast(1.05);
+    transition: filter 300ms;
+
+    a:hover &,
+    article:hover & {
+        filter: none;
+    }
+}
+
+.standfirst {
+    p {
+        margin: 0 0 12px;
+        font-size: 16px;
+        font-style: italic;
+        line-height: 1.5;
+    }
+}
+
+.continued {
+    font-size: 14px;
+    font-weight: 600;
+    color: $red !important;
+}
+
+.games {
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 2px dashed $ink;
+}
+
+.gamesTitle {
+    margin: 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid $ink;
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.game {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    text-decoration: none;
+
+    img {
+        width: 96px;
+        height: 60px;
+        object-fit: cover;
+        border: 1px solid $ink;
+        filter: grayscale(0.5);
+        transition: filter 300ms;
+    }
+
+    &:hover img,
+    &:focus-visible img {
+        filter: none;
+    }
+
+    &:hover .gameTitle,
+    &:focus-visible .gameTitle {
+        text-decoration: underline;
+    }
+}
+
+.gameTitle {
+    display: block;
+    font-weight: 700;
+    font-size: 19px;
+    line-height: 1.1;
+}
+
+.gameMeta {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: $muted;
+}
+
+.cutHere {
+    font-size: 11px;
+    font-style: italic;
+    text-align: center;
+    color: $muted;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px 32px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 3px double $ink;
+}
+
+// The rule between two columns sits in the middle of the gap.
+.column {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -16px;
+        border-left: 1px solid $rule;
+    }
+
+    &:nth-child(4n + 1)::before {
+        display: none;
+    }
+
+    .photo {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+.columnTitle {
+    margin: 0;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.12;
+}
+
+.dek {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #3b352c;
+}
+
+@media (max-width: 900px) {
+    .sheet {
+        padding: 18px 20px 28px;
+    }
+
+    .front {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lead {
+        padding-right: 0;
+        border-right: none;
+    }
+
+    .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .column:nth-child(4n + 1)::before {
+        display: block;
+    }
+
+    .column:nth-child(2n + 1)::before {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .dateline span:last-child {
+        display: none;
+    }
+
+    .leadBody,
+    .columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .column::before,
+    .column:nth-child(4n + 1)::before {
+        display: none;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
