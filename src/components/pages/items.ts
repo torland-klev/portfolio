@@ -10,6 +10,8 @@ import payexLogo from '../../images/logos/payex.svg'
 import ztlLogo from '../../images/logos/ztl.svg'
 import tripletexLogo from '../../images/logos/tripletex.svg'
 import uioLogo from '../../images/logos/uio.jpg'
+import uioWide from '../../images/uio-wide.jpg'
+import uioSeal from '../../images/uio-seal.jpg'
 import imfChart3 from '../../images/imf-chart3.png'
 import intentTestFlow from '../../images/do-you-feel-lucky.jpg'
 import possessionOutcomes from '../../images/possession-outcomes.svg'
@@ -543,7 +545,11 @@ export type BlogItemMetaData = {
 
 export type BlogItem = {
     id: string
+    // The wide format: the post page, the lead story and phone columns.
     image: string
+    // The small format: the columns and the games box on wide screens.
+    // Without it, those places use image.
+    imageSmall?: string
     title: string
     subtitle: string
     // Markdown. In an app post, it is the text above the app.
@@ -911,7 +917,8 @@ export const blogItems: BlogItem[] = [
     },
     {
         id: 'verifying-eva',
-        image: uioLogo,
+        image: uioWide,
+        imageSmall: uioSeal,
         title: 'Proving an election correct',
         subtitle:
             'How I used formal methods to prove that parts of EVA, the software that decides Norwegian elections, calculate the seats correctly.',

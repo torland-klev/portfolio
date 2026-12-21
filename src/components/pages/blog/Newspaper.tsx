@@ -49,7 +49,7 @@ export default function Newspaper({ posts }: { posts: BlogItem[] }) {
                 </div>
                 <h1 className={styles.masthead}>The Convictions</h1>
                 <div className={styles.tagline}>
-                    Essays, proofs and small games by Henrik Klev
+                    Essays, proofs and small games by me
                 </div>
                 <div className={styles.doubleRule} />
 
@@ -66,7 +66,10 @@ export default function Newspaper({ posts }: { posts: BlogItem[] }) {
                                     to={`/blog/${game.id}`}
                                     className={styles.game}
                                 >
-                                    <img src={game.image} alt="" />
+                                    <img
+                                        src={game.imageSmall ?? game.image}
+                                        alt=""
+                                    />
                                     <span>
                                         <span className={styles.gameTitle}>
                                             {game.title}
@@ -137,7 +140,15 @@ function Column({ post }: { post: BlogItem }) {
     return (
         <article className={styles.column}>
             <Link to={to} tabIndex={-1} aria-hidden>
-                <img src={post.image} alt="" className={styles.photo} />
+                {/* On phones the column is as wide as the page, so it takes the wide image. */}
+                <picture>
+                    <source media="(max-width: 600px)" srcSet={post.image} />
+                    <img
+                        src={post.imageSmall ?? post.image}
+                        alt=""
+                        className={styles.photo}
+                    />
+                </picture>
             </Link>
             <Kicker post={post} />
             <h3 className={styles.columnTitle}>

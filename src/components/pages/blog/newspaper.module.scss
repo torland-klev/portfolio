@@ -130,13 +130,6 @@ $body: Georgia, 'Times New Roman', serif;
     object-fit: cover;
     object-position: left top;
     border: 1px solid $rule;
-    filter: grayscale(0.85) sepia(0.2) contrast(1.05);
-    transition: filter 300ms;
-
-    a:hover &,
-    article:hover & {
-        filter: none;
-    }
 }
 
 .standfirst {
@@ -186,13 +179,6 @@ $body: Georgia, 'Times New Roman', serif;
         height: 60px;
         object-fit: cover;
         border: 1px solid $ink;
-        filter: grayscale(0.5);
-        transition: filter 300ms;
-    }
-
-    &:hover img,
-    &:focus-visible img {
-        filter: none;
     }
 
     &:hover .gameTitle,
