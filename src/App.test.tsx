@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
-import { blogItems, projects } from './components/pages/items'
+import { aiAreas, aiTags, blogItems, projects } from './components/pages/items'
 import { POST_COUNT, PROJECT_COUNT } from './components/pages/home/counts'
 
 function renderAt(path: string) {
@@ -112,6 +112,17 @@ test('opens another project on the metro map', async () => {
     } finally {
         delete document.documentElement.dataset.theme
     }
+})
+
+test('the about page shows every AI area and tag', async () => {
+    renderAt('/about')
+    expect(
+        await screen.findByRole('heading', { name: 'AI & Agentic' })
+    ).toBeInTheDocument()
+    for (const { title } of aiAreas)
+        expect(screen.getByRole('heading', { name: title })).toBeInTheDocument()
+    for (const { tag } of aiTags)
+        expect(screen.getByText(tag)).toBeInTheDocument()
 })
 
 test('shows every validation error when the contact form is empty', async () => {

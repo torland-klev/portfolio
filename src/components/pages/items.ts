@@ -69,9 +69,6 @@ export const skillTags: TagWithCategory[] = [
     { tag: 'IntelliJ IDEA', category: TagCategory.TOOL },
     { tag: 'Android Studio', category: TagCategory.TOOL },
     { tag: 'VS Code', category: TagCategory.TOOL },
-    { tag: 'Claude Code', category: TagCategory.TOOL },
-    { tag: 'Cursor', category: TagCategory.TOOL },
-    { tag: 'Codex', category: TagCategory.TOOL },
     { tag: 'Gradle', category: TagCategory.TOOL },
     { tag: 'Maven', category: TagCategory.TOOL },
     { tag: 'KeY', category: TagCategory.TOOL },
@@ -87,6 +84,64 @@ export const skillTags: TagWithCategory[] = [
     { tag: 'JML', category: TagCategory.OTHER },
     { tag: 'Agile', category: TagCategory.OTHER },
 ].sort((a, b) => a.tag.localeCompare(b.tag))
+
+// The about page shows these in the AI section, not in the skills list.
+export const aiTags: TagWithCategory[] = [
+    'Claude Code',
+    'Cursor',
+    'Codex',
+    'LLM APIs',
+    'Structured output',
+    'Tool calling',
+    'MCP',
+    'Agent orchestration',
+    'Subagents',
+    'Agent skills',
+    'Browser automation',
+    'Guardrails',
+    'LLM observability',
+].map((tag) => ({ tag, category: TagCategory.AI }))
+
+export type AiArea = { title: string; text: string }
+
+export const aiAreas: AiArea[] = [
+    {
+        title: 'Agentic development',
+        text:
+            'I use coding agents every day, on Go and TypeScript systems that span many repositories. ' +
+            'They investigate, implement and test. I own the design, the review and the result.',
+    },
+    {
+        title: 'LLM features',
+        text:
+            'I integrate LLM APIs into applications, and use them to turn messy text and documents ' +
+            'into structured, typed data that the rest of the system can use.',
+    },
+    {
+        title: 'Agents and MCP servers',
+        text:
+            'I build agents that call tools, and the MCP servers that give them access to those tools. ' +
+            'A good tool for an agent is like a good API: small, clear and hard to misuse.',
+    },
+    {
+        title: 'Multi-agent workflows',
+        text:
+            'I split large tasks between agents with separate roles. ' +
+            'They work in parallel, each with its own context.',
+    },
+    {
+        title: 'Guardrails and observability',
+        text:
+            'I limit what an agent can reach, and keep a human in front of the steps that matter. ' +
+            'Tracing and monitoring show what the agent did, and why.',
+    },
+    {
+        title: 'Context engineering',
+        text:
+            'I write the skills and repository rules that agents follow, ' +
+            'so that their code uses the shared libraries and conventions of the team.',
+    },
+]
 
 // Tags on the portfolio cards that are not in the skills list above.
 const extraTagCategories: Record<string, TagCategory> = {
@@ -126,7 +181,7 @@ const extraTagCategories: Record<string, TagCategory> = {
 }
 
 const skillCategory = new Map(
-    skillTags.map((t) => [t.tag.toLowerCase(), t.category])
+    [...skillTags, ...aiTags].map((t) => [t.tag.toLowerCase(), t.category])
 )
 
 // Give a card tag the same category, and so the same color, as in the skills section.
@@ -308,12 +363,15 @@ export const projects: Project[] = [
             'As a senior backend developer, I work on the systems that let customers buy, sell and store crypto safely, ' +
             'and on the compliance systems behind them. ' +
             'Since I joined in February 2026, I have mainly worked on:\n\n' +
-            '• Automated reporting of suspicious activity to the Norwegian authorities, with accounts, transactions and involved parties, through Maskinporten\n' +
-            '• Better anti-money-laundering checks, using device and login information\n' +
+            '• Automated reporting of suspicious activity to the Norwegian authorities through Maskinporten, for both private and corporate customers, with statistics for the compliance team\n' +
+            '• A case system for anti-money-laundering work, with tasks, escalation, handover, review by a second person and notifications\n' +
+            '• Better anti-money-laundering checks, using device and login information, with fewer false alarms\n' +
+            '• Automated customer due diligence, with recurring forms spread evenly over time and regular checks against the national population register\n' +
             '• A more robust card payment pipeline, with Kafka, stored webhooks and retries\n' +
-            '• A second card payment provider, with 3-D Secure, fraud checks and settlement reports\n' +
-            '• Support tools, such as withdrawing coins on behalf of a customer and faster customer search\n' +
-            '• Security checks on withdrawals, and monitoring of staking rewards',
+            '• A second card payment provider, with 3-D Secure, fraud checks, chargeback alerts and settlement reports\n' +
+            '• Staking: sanity checks on reward payouts, admin tools to run them, and validation of unstaking requests\n' +
+            '• Support tools, such as one queue for all transfers, blockchain analysis of transactions, and withdrawing coins on behalf of a customer\n' +
+            '• Shared Go libraries, including retries for unstable integrations and post-quantum key exchange between services',
         tags: [
             'Go',
             'gRPC',
@@ -326,6 +384,8 @@ export const projects: Project[] = [
             'Fintech',
             'Crypto',
             'KYC/AML',
+            'Staking',
+            'Internal tools',
         ],
         link: { label: 'firi.com', url: 'https://firi.com' },
     },
@@ -653,7 +713,7 @@ B's death could be in the interest of A.
 
 ![How the court decides what A knew: the two-step test, and where the court of appeal went wrong](${intentTestFlow})
 */
-const luckyStabs =  `
+const luckyStabs = `
 The Norwegian Supreme Court set aside a conviction for attempted murder, because a collector of drug-debt cannot reasonably understand that driving a kitchen knife into the chest might be fatal. I agree with the ruling, but it might be time to patch the “attempted murder”-concept.
 
 In February 2023, Oslo set the stage for a Tarrantino-esque scene taken straight out of either a critically acclaimed 70s mobster movie, a Netflix-series idolising violent crimes committed by self-inserted characters, or a straight-to-streaming audiovisual slop-piece: a side character arrived at our protagonist's apartment, only to end up shot and stabbed five times as a figurative payment of their literal debt. Fortunately for both our protagonist and all other parties involved, as the figurative incarnation of storytelling would have it, the dice of fate landed the lucky side up and our side character survived. They survived partly by receiving emergency medical treatment, and partly because our protagonist, the debtor, had the luck of Darryl Baum. The first act was swiftly concluded shortly after. 
@@ -676,7 +736,6 @@ My own reading of this case is that our protagonist was aware their indebted sid
 In practice, attempted murder bundles very different acts into one charge. You can miss a shot, be too weak to strangle, or stab impulsively during a debt dispute. In all cases, death came close, and that the prosecution believes that it can prove intent to kill. A better system would grade the act by the risk that the person knowingly created, not by where the blade happened to land. But the justice system cannot measure the risk that someone saw in their own head. The court has a few labels at their disposal: bodily harm, aggravated bodily harm (§ 274, up to 10 years in prison), attempted murder, and murder (§ 275, 8 to 21 years), and it must fit messy events into them. Attempted murder is the label for the space between "badly hurt" and "dead" when the prosecution thinks that the intent went all the way. The courts then use the sentence to adjust for everything that the label cannot express. This doesn't feel to me like the perfect way to enact justice, but a bit like democracy, a flawed system that works is often better than a perfect system that fails.
 
 The Supreme Court set aside the conviction for attempted murder, the sentence for the deprivation of liberty, and the compensation for non-economic loss. It set the sentence for the drug and traffic counts to eight months in prison. The court of appeal must now assess the attempted murder count again. The debtor has not been acquitted.`
-
 
 const readingBetweenTheDots = `In March 2026, the IMF published [High Debt, Hard Choices](https://www.imf.org/en/publications/fandd/issues/2026/03/high-debt-hard-choices-era-dabla-norris) by Era Dabla-Norris and Rodrigo Valdés. The article argues that high public debt forces governments into hard trade-offs, and that public trust decides whether citizens accept those trade-offs.
 
@@ -867,7 +926,7 @@ export const blogItems: BlogItem[] = [
         image: intentTestFlow,
         title: 'Many Men (Wish Death)',
         subtitle:
-            "Do you believe that a stab to the chest with a knife might be fatal? Apparently, the Norwegian Supreme Court believes you’re too dumb to know what. They agreed that one cannot reasonably know that thrusting a knife into a person might kill them. This sounds incredibly dumb, but I, somehow, completely agree.",
+            'Do you believe that a stab to the chest with a knife might be fatal? Apparently, the Norwegian Supreme Court believes you’re too dumb to know what. They agreed that one cannot reasonably know that thrusting a knife into a person might kill them. This sounds incredibly dumb, but I, somehow, completely agree.',
         body: luckyStabs,
         meta: {
             authorImage: defaultAuthor,
@@ -933,8 +992,7 @@ export const blogItems: BlogItem[] = [
         id: 'create-a-website',
         image: webDevCover,
         title: 'George Orwell, Günter Schabowski and Piczo.com ',
-        subtitle:
-            `When I was in middle school, everyone had their own little digital playground: a hosted website with glowy art and edgy memes. These days, everything is corporate and generated; everything single-page applications with neutral tones, perfect fonts, none of the personalisation. I think we should bring back personality.`,
+        subtitle: `When I was in middle school, everyone had their own little digital playground: a hosted website with glowy art and edgy memes. These days, everything is corporate and generated; everything single-page applications with neutral tones, perfect fonts, none of the personalisation. I think we should bring back personality.`,
         body: `When I was in middle school, everyone had their own little digital playground: a hosted website with glowy art and edgy memes. These days, everything is corporate and generated; everything single-page applications with neutral tones, perfect fonts, none of the personalisation. I think we should bring back personality.
 
 In November 2012, millions (maybe) of users lost their digital orphanage for good as piczo.com shut down. Those of you slightly older, or younger, than me will likely never have heard of piczo.com before. Piczo was a simple drag-and-drop HTML-CSS renderer, where everyone could create an account to get their own personal website and domain. Most of us used this to host a single HTML-page, propped full of glowy widgets, pixelated screenshots of memes, copyrighted photographs of Steven Gerrard and Zayn, and blog-entries that, if not lost to time, could be used by friends and foes as cringe-inducing weapons that could, literally, body you. However, for our generation, it was more than that. It was our way of expressing personality and individuality. Our digitalized version of the poster-riddled bedroom walls the generation before us had, and a less life-haunting version of the social media that the current generation, begrudgingly, live in. Oh man, it was great. It was great, ugly, clumsy, cringy, flawed, awkward, crude, raw. And real. And free. It was free. Not as in monetary, but as in freedom. Full creative freedom. We could explore the new world, explore ourselves and others, with this creative outlet where we could, very importantly, be non-judgementally cringe. A middle-school student will be bullied for wearing a slightly off-color t-shirt, or holding the pen “wierd”, but in the online space, nobody cared. It’s a shame it's gone. It’s a shame the rest of you missed it.

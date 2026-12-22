@@ -10,10 +10,12 @@ import firi from '../../images/firi.jpg'
 import beginners from '../../images/beginners.jpg'
 import famsquad from '../../images/famsquad.png'
 import Emoji from '../common/Emoji'
-import { GroupedTags } from '../common/Tags'
+import Tags, { GroupedTags } from '../common/Tags'
 import Typewriter from 'typewriter-effect'
 import { Link } from 'react-router-dom'
 import {
+    aiAreas,
+    aiTags,
     education,
     experience,
     favoriteLanguages,
@@ -34,6 +36,7 @@ export default function AboutPage() {
         <div className={styles.about}>
             <AboutMain />
             <Story />
+            <Ai />
             <Skills />
             <Hobbies />
             <Resume />
@@ -133,6 +136,33 @@ function Hobbies() {
                 </div>
             </div>
         </div>
+    )
+}
+
+function Ai() {
+    return (
+        <section className={styles.skills} aria-labelledby="ai-title">
+            <div className={styles.skillsInner}>
+                <h2 className={styles.sectionTitle} id="ai-title">
+                    AI & Agentic
+                </h2>
+                <p className={styles.aiLead}>
+                    I build with AI, and I build AI into things. My Master's
+                    thesis was about proving software correct, so I don't take
+                    an agent's word for it. Its code has to pass the same checks
+                    as mine.
+                </p>
+                <ul className={styles.aiAreas}>
+                    {aiAreas.map((area) => (
+                        <li key={area.title}>
+                            <h3>{area.title}</h3>
+                            <p>{area.text}</p>
+                        </li>
+                    ))}
+                </ul>
+                <Tags tags={aiTags} />
+            </div>
+        </section>
     )
 }
 

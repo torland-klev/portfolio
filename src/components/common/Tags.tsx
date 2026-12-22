@@ -8,6 +8,7 @@ export enum TagCategory {
     FRAMEWORK,
     OTHER,
     TECHNOLOGY,
+    AI,
 }
 
 export type TagWithCategory = {
@@ -22,6 +23,7 @@ const categoryColors: Record<TagCategory, string> = {
     [TagCategory.FRAMEWORK]: '#FFDC64',
     [TagCategory.TECHNOLOGY]: '#BDA5FF',
     [TagCategory.OTHER]: '#98DDFF',
+    [TagCategory.AI]: '#FFB07C',
 }
 
 const categoryNames: Record<TagCategory, string> = {
@@ -31,9 +33,11 @@ const categoryNames: Record<TagCategory, string> = {
     [TagCategory.TECHNOLOGY]: 'Data & technologies',
     [TagCategory.TOOL]: 'Tools',
     [TagCategory.OTHER]: 'Methods & domains',
+    [TagCategory.AI]: 'AI & agents',
 }
 
 const categoryOrder = [
+    TagCategory.AI,
     TagCategory.LANGUAGE,
     TagCategory.FRAMEWORK,
     TagCategory.DEVOPS,
