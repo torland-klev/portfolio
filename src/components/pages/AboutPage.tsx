@@ -241,8 +241,8 @@ function Now() {
                         , where I help people buy and store crypto safely.
                         <br />
                         <br />
-                        Want to talk tech, fintech or formal verification? Reach
-                        out! I'll buy you a coffee.
+                        Want to talk tech, business, sports, anything else?
+                        Reach out! I'll buy you a coffee.
                     </div>
                     <SocialsBox />
                 </div>

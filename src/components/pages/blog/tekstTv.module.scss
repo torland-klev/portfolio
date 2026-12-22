@@ -148,9 +148,6 @@ $tele: 'VT323', ui-monospace, 'SF Mono', Menlo, monospace;
 
 .title {
     min-width: 0;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
 }
 
 .leader {
@@ -166,6 +163,7 @@ $tele: 'VT323', ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
 .number {
+    flex: none;
     width: 44px;
     text-align: right;
     color: $gold;
@@ -257,14 +255,40 @@ $tele: 'VT323', ui-monospace, 'SF Mono', Menlo, monospace;
         display: none;
     }
 
-    .row,
     .bar,
     .prompt {
         padding: 1px 6px;
     }
 
+    // Taller rows and buttons, so a finger hits the correct one.
+    .row {
+        gap: 8px;
+        padding: 5px 6px;
+    }
+
+    // Give the space to the titles.
+    .leader {
+        min-width: 0;
+    }
+
+    .number {
+        width: auto;
+    }
+
     .fastext {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        button,
+        a {
+            padding: 7px 10px;
+        }
+    }
+}
+
+@media (max-width: 380px) {
+    .status {
+        font-size: 17px;
+        white-space: nowrap;
     }
 }
 

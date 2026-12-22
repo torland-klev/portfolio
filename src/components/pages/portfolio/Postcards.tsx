@@ -65,7 +65,12 @@ function SceneCrop({ project }: { project: Project }) {
             className={styles.crop}
             src={scene}
             alt=""
-            style={{ transformOrigin: `${origin[0]}% ${origin[1]}%` }}
+            style={
+                {
+                    '--x': `${origin[0]}%`,
+                    '--y': `${origin[1]}%`,
+                } as CSSProperties
+            }
         />
     )
 }
