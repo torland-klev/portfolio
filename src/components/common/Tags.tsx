@@ -33,7 +33,7 @@ const categoryNames: Record<TagCategory, string> = {
     [TagCategory.TECHNOLOGY]: 'Data & technologies',
     [TagCategory.TOOL]: 'Tools',
     [TagCategory.OTHER]: 'Methods & domains',
-    [TagCategory.AI]: 'AI & agents',
+    [TagCategory.AI]: 'AI & agentic',
 }
 
 const categoryOrder = [

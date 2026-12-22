@@ -83,65 +83,21 @@ export const skillTags: TagWithCategory[] = [
     { tag: 'MiCA', category: TagCategory.OTHER },
     { tag: 'JML', category: TagCategory.OTHER },
     { tag: 'Agile', category: TagCategory.OTHER },
+    { tag: 'Claude Code', category: TagCategory.AI },
+    { tag: 'Cursor', category: TagCategory.AI },
+    { tag: 'Codex', category: TagCategory.AI },
+    { tag: 'LLM APIs', category: TagCategory.AI },
+    { tag: 'Structured output', category: TagCategory.AI },
+    { tag: 'Tool calling', category: TagCategory.AI },
+    { tag: 'MCP servers', category: TagCategory.AI },
+    { tag: 'Multi-agent workflows', category: TagCategory.AI },
+    { tag: 'Subagents', category: TagCategory.AI },
+    { tag: 'Agent skills', category: TagCategory.AI },
+    { tag: 'Context engineering', category: TagCategory.AI },
+    { tag: 'Browser automation', category: TagCategory.AI },
+    { tag: 'Guardrails', category: TagCategory.AI },
+    { tag: 'LLM observability', category: TagCategory.AI },
 ].sort((a, b) => a.tag.localeCompare(b.tag))
-
-// The about page shows these in the AI section, not in the skills list.
-export const aiTags: TagWithCategory[] = [
-    'Claude Code',
-    'Cursor',
-    'Codex',
-    'LLM APIs',
-    'Structured output',
-    'Tool calling',
-    'MCP',
-    'Agent orchestration',
-    'Subagents',
-    'Agent skills',
-    'Browser automation',
-    'Guardrails',
-    'LLM observability',
-].map((tag) => ({ tag, category: TagCategory.AI }))
-
-export type AiArea = { title: string; text: string }
-
-export const aiAreas: AiArea[] = [
-    {
-        title: 'Agentic development',
-        text:
-            'I use coding agents every day, on Go and TypeScript systems that span many repositories. ' +
-            'They investigate, implement and test. I own the design, the review and the result.',
-    },
-    {
-        title: 'LLM features',
-        text:
-            'I integrate LLM APIs into applications, and use them to turn messy text and documents ' +
-            'into structured, typed data that the rest of the system can use.',
-    },
-    {
-        title: 'Agents and MCP servers',
-        text:
-            'I build agents that call tools, and the MCP servers that give them access to those tools. ' +
-            'A good tool for an agent is like a good API: small, clear and hard to misuse.',
-    },
-    {
-        title: 'Multi-agent workflows',
-        text:
-            'I split large tasks between agents with separate roles. ' +
-            'They work in parallel, each with its own context.',
-    },
-    {
-        title: 'Guardrails and observability',
-        text:
-            'I limit what an agent can reach, and keep a human in front of the steps that matter. ' +
-            'Tracing and monitoring show what the agent did, and why.',
-    },
-    {
-        title: 'Context engineering',
-        text:
-            'I write the skills and repository rules that agents follow, ' +
-            'so that their code uses the shared libraries and conventions of the team.',
-    },
-]
 
 // Tags on the portfolio cards that are not in the skills list above.
 const extraTagCategories: Record<string, TagCategory> = {
@@ -181,7 +137,7 @@ const extraTagCategories: Record<string, TagCategory> = {
 }
 
 const skillCategory = new Map(
-    [...skillTags, ...aiTags].map((t) => [t.tag.toLowerCase(), t.category])
+    skillTags.map((t) => [t.tag.toLowerCase(), t.category])
 )
 
 // Give a card tag the same category, and so the same color, as in the skills section.
