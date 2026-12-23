@@ -88,13 +88,8 @@ export const skillTags: TagWithCategory[] = [
     { tag: 'Codex', category: TagCategory.AI },
     { tag: 'LLM APIs', category: TagCategory.AI },
     { tag: 'Structured output', category: TagCategory.AI },
-    { tag: 'Tool calling', category: TagCategory.AI },
     { tag: 'MCP servers', category: TagCategory.AI },
     { tag: 'Multi-agent workflows', category: TagCategory.AI },
-    { tag: 'Subagents', category: TagCategory.AI },
-    { tag: 'Agent skills', category: TagCategory.AI },
-    { tag: 'Context engineering', category: TagCategory.AI },
-    { tag: 'Browser automation', category: TagCategory.AI },
     { tag: 'Guardrails', category: TagCategory.AI },
     { tag: 'LLM observability', category: TagCategory.AI },
 ].sort((a, b) => a.tag.localeCompare(b.tag))
